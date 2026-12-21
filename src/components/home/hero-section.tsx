@@ -30,8 +30,9 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-white bg-grid-medical dark:border-slate-800 dark:bg-slate-950">
-      <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-400/15 blur-3xl dark:bg-teal-500/10" />
-      <div className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl dark:bg-sky-500/10" />
+      <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-cyan-400/25 blur-3xl dark:bg-cyan-500/15" />
+      <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/15" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-500/10" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -48,7 +49,7 @@ export function HeroSection() {
 
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
               Modern Specialist Care,{" "}
-              <span className="bg-gradient-to-r from-teal-600 to-sky-600 bg-clip-text text-transparent dark:from-teal-400 dark:to-sky-400">
+              <span className="bg-gradient-to-r from-teal-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent dark:from-teal-300 dark:via-sky-400 dark:to-indigo-400">
                 Booked in Minutes.
               </span>
             </h1>
@@ -99,7 +100,7 @@ export function HeroSection() {
 
               <button
                 type="submit"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition hover:bg-teal-700 sm:col-span-3"
+                className="btn-gradient inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-sm sm:col-span-3"
               >
                 <Search className="h-4 w-4" />
                 Search

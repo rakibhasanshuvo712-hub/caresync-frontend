@@ -47,8 +47,9 @@ export function DepartmentsSection() {
               <Link
                 key={dept.slug}
                 href={`/doctors?department=${encodeURIComponent(dept.name)}`}
-                className="surface-card group flex h-full flex-col rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md dark:hover:border-teal-500/40"
+                className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition hover:-translate-y-1 hover:border-teal-400 hover:shadow-lg dark:hover:border-teal-500/50"
               >
+                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-500 opacity-70 transition group-hover:opacity-100" />
                 <div className="flex items-start justify-between">
                   <span
                     className={cn(

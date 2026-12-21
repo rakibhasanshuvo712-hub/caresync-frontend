@@ -54,13 +54,30 @@ body {
 
 .bg-grid-medical {
   background-image:
+    radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 38%),
+    radial-gradient(circle at 70% 85%, rgba(99, 102, 241, 0.12), transparent 36%),
     linear-gradient(to right, rgba(13, 148, 136, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-size: auto, auto, auto, 36px 36px, 36px 36px;
 }
 
 .dark .bg-grid-medical {
   background-image:
+    radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 38%),
+    radial-gradient(circle at 70% 85%, rgba(129, 140, 248, 0.14), transparent 36%),
     linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+}
+
+.btn-gradient {
+  background-image: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #4f46e5 100%);
+  background-size: 160% 160%;
+  transition: background-position 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+  background-position: right center;
+  box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.45);
 }

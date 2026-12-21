@@ -42,9 +42,10 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
   };
 
   return (
-    <article className="surface-card group flex h-full flex-col rounded-2xl p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md dark:hover:border-teal-500/40">
+    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 shadow-xs transition hover:-translate-y-1 hover:border-teal-400 hover:shadow-lg dark:hover:border-teal-500/50">
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-sky-500 to-indigo-500 opacity-0 transition group-hover:opacity-100" />
       <div className="flex items-start gap-4">
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500/15 to-sky-500/15">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500/20 via-sky-500/20 to-indigo-500/20 ring-2 ring-teal-500/20">
           {doctor.avatar ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -142,7 +143,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
 
         <Link
           href={`/doctors/${doctor._id}`}
-          className="rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-700"
+          className="btn-gradient rounded-xl px-4 py-2 text-xs font-semibold text-white"
         >
           View & Book
         </Link>

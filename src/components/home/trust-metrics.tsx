@@ -27,7 +27,7 @@ export function TrustMetricsSection() {
   return (
     <section className="border-t border-slate-200/80 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-4 rounded-3xl bg-gradient-to-br from-teal-700 to-sky-800 p-8 text-white shadow-xl sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 rounded-3xl bg-gradient-to-r from-teal-600 via-cyan-600 to-indigo-600 p-8 text-white shadow-xl shadow-cyan-900/15 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_METRICS.map((metric) => (
             <div key={metric.label} className="text-center">
               <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">

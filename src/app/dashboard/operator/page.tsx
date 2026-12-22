@@ -13,11 +13,16 @@ import {
 import {
   BarChart3,
   CalendarPlus,
+  CheckCircle2,
   ClipboardList,
+  Clock,
+  FileCheck2,
   Loader2,
+  Lock,
   Plus,
   RefreshCw,
   Trash2,
+  XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { RouteGuard } from "@/components/ui/route-guard";
@@ -25,30 +30,51 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import { useAuth } from "@/components/providers/auth-provider";
 import { apiRequest } from "@/lib/api";
+import { DEPARTMENTS, POPULAR_CITIES } from "@/data/site-content";
 import type {
   Appointment,
   AppointmentStatus,
   ConsultationMode,
+  Doctor,
   OperatorAnalytics,
   TimeSlot,
 } from "@/types";
 import { cn, formatCurrency, formatDate, formatTime12h } from "@/lib/utils";
 
-type Tab = "slots" | "queue" | "analytics";
+type Tab = "application" | "slots" | "queue" | "analytics";
 
 function OperatorDashboardInner() {
   const { user } = useAuth();
-  const [tab, setTab] = React.useState<Tab>("slots");
+  const [tab, setTab] = React.useState<Tab>("application");
+  const [doctorProfile, setDoctorProfile] = React.useState<Doctor | null>(null);
   const [slots, setSlots] = React.useState<TimeSlot[]>([]);
   const [appointments, setAppointments] = React.useState<Appointment[]>([]);
   const [analytics, setAnalytics] = React.useState<OperatorAnalytics | null>(null);
   const [loading, setLoading] = React.useState(true);
+  const [hasInitializedTab, setHasInitializedTab] = React.useState(false);
+
+  // Doctor application form state
+  const [appDepartment, setAppDepartment] = React.useState("General Medicine");
+  const [appSpecialty, setAppSpecialty] = React.useState("");
+  const [appQualifications, setAppQualifications] = React.useState("MBBS");
+  const [appRegNo, setAppRegNo] = React.useState("");
+  const [appExpYears, setAppExpYears] = React.useState("2");
+  const [appClinicName, setAppClinicName] = React.useState("");
+  const [appLocation, setAppLocation] = React.useState("Dhaka");
+  const [appFee, setAppFee] = React.useState("1000");
+  const [appBio, setAppBio] = React.useState("");
+  const [appLicenseUrl, setAppLicenseUrl] = React.useState("");
+  const [appModes, setAppModes] = React.useState<ConsultationMode[]>([
+    "In-Person",
+    "Online",
+  ]);
+  const [savingApp, setSavingApp] = React.useState(false);
 
   // Create slot form
   const [date, setDate] = React.useState("");
   const [startTime, setStartTime] = React.useState("09:00");
   const [endTime, setEndTime] = React.useState("09:30");
-  const [consultationFee, setConsultationFee] = React.useState("80");
+  const [consultationFee, setConsultationFee] = React.useState("1000");
   const [mode, setMode] = React.useState<ConsultationMode>("Online");
   const [creatingSlot, setCreatingSlot] = React.useState(false);
 
@@ -65,16 +91,69 @@ function OperatorDashboardInner() {
   const [duration, setDuration] = React.useState("");
   const [savingRx, setSavingRx] = React.useState(false);
 
+  const isVerifiedDoctor =
+    user?.role === "admin" ||
+    Boolean(
+      doctorProfile?.isVerified &&
+        doctorProfile?.verificationStatus === "verified"
+    );
+
   const loadData = React.useCallback(async () => {
     setLoading(true);
     try {
-      const [slotsRes, queueRes, analyticsRes] = await Promise.allSettled([
-        apiRequest<{ slots: TimeSlot[] } | TimeSlot[]>("/slots/my"),
-        apiRequest<{ appointments: Appointment[] } | Appointment[]>(
-          "/appointments/operator"
-        ),
-        apiRequest<OperatorAnalytics>("/analytics/operator"),
-      ]);
+      const [profileRes, slotsRes, queueRes, analyticsRes] =
+        await Promise.allSettled([
+          apiRequest<{ doctor: Doctor | null }>("/doctors/me"),
+          apiRequest<{ slots: TimeSlot[] } | TimeSlot[]>("/slots/my"),
+          apiRequest<{ appointments: Appointment[] } | Appointment[]>(
+            "/appointments/operator"
+          ),
+          apiRequest<OperatorAnalytics>("/analytics/operator"),
+        ]);
+
+      let loadedDoc: Doctor | null = null;
+      if (profileRes.status === "fulfilled") {
+        loadedDoc = profileRes.value.doctor || null;
+        setDoctorProfile(loadedDoc);
+        if (loadedDoc) {
+          setAppDepartment(loadedDoc.department || "General Medicine");
+          setAppSpecialty(loadedDoc.specialty || "");
+          setAppQualifications(
+            Array.isArray(loadedDoc.qualifications)
+              ? loadedDoc.qualifications.join(", ")
+              : String(loadedDoc.qualifications || "MBBS")
+          );
+          setAppRegNo(
+            loadedDoc.registrationNumber?.startsWith("PENDING-")
+              ? ""
+              : loadedDoc.registrationNumber || ""
+          );
+          setAppExpYears(String(loadedDoc.experienceYears ?? 1));
+          setAppClinicName(loadedDoc.clinicName || "");
+          setAppLocation(loadedDoc.location || "Dhaka");
+          setAppFee(String(loadedDoc.consultationFee ?? 1000));
+          setConsultationFee(String(loadedDoc.consultationFee ?? 1000));
+          setAppBio(loadedDoc.bio || "");
+          setAppLicenseUrl(loadedDoc.licenseDocumentUrl || "");
+          if (
+            Array.isArray(loadedDoc.consultationModes) &&
+            loadedDoc.consultationModes.length > 0
+          ) {
+            setAppModes(loadedDoc.consultationModes);
+          }
+        }
+      }
+
+      if (!hasInitializedTab) {
+        const verified =
+          user?.role === "admin" ||
+          Boolean(
+            loadedDoc?.isVerified &&
+              loadedDoc?.verificationStatus === "verified"
+          );
+        setTab(verified ? "slots" : "application");
+        setHasInitializedTab(true);
+      }
 
       if (slotsRes.status === "fulfilled") {
         setSlots(
@@ -96,14 +175,80 @@ function OperatorDashboardInner() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [hasInitializedTab, user?.role]);
 
   React.useEffect(() => {
     loadData();
   }, [loadData]);
 
+  const toggleAppMode = (value: ConsultationMode) => {
+    setAppModes((prev) =>
+      prev.includes(value)
+        ? prev.length > 1
+          ? prev.filter((m) => m !== value)
+          : prev
+        : [...prev, value]
+    );
+  };
+
+  const handleSubmitApplication = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!appSpecialty.trim() || !appRegNo.trim() || !appClinicName.trim()) {
+      toast.error(
+        "Specialty, BMDC/Medical Registration Number, and Clinic Name are required."
+      );
+      return;
+    }
+
+    setSavingApp(true);
+    try {
+      const res = await apiRequest<{ doctor: Doctor; message?: string }>(
+        "/doctors/me",
+        {
+          method: "PUT",
+          body: JSON.stringify({
+            department: appDepartment,
+            specialty: appSpecialty.trim(),
+            qualifications: appQualifications
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean),
+            registrationNumber: appRegNo.trim(),
+            experienceYears: Number(appExpYears) || 1,
+            clinicName: appClinicName.trim(),
+            location: appLocation.trim(),
+            consultationFee: Number(appFee) || 1000,
+            bio: appBio.trim(),
+            licenseDocumentUrl: appLicenseUrl.trim(),
+            consultationModes: appModes,
+          }),
+        }
+      );
+      setDoctorProfile(res.doctor);
+      toast.success(
+        res.message || "Doctor application submitted for admin review."
+      );
+      loadData();
+    } catch (err) {
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Could not submit doctor application."
+      );
+    } finally {
+      setSavingApp(false);
+    }
+  };
+
   const handleCreateSlot = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isVerifiedDoctor) {
+      toast.error(
+        "Your application must be approved by an admin before publishing slots."
+      );
+      setTab("application");
+      return;
+    }
     if (!date || !startTime || !endTime) {
       toast.error("Date, start time, and end time are required.");
       return;
@@ -124,7 +269,7 @@ function OperatorDashboardInner() {
           mode,
         }),
       });
-      toast.success("Time slot published! Doctor identity injected from session.");
+      toast.success("Time slot published! Patients can now book this slot.");
       setDate("");
       loadData();
     } catch (err) {
@@ -212,19 +357,24 @@ function OperatorDashboardInner() {
     }
   };
 
+  const status = doctorProfile?.verificationStatus || "pending";
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
-            Specialist / Clinic Operator Portal
+          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            Specialist / Doctor Portal
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
-            {user?.name}
-          </h1>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+              {user?.name}
+            </h1>
+            {doctorProfile && <StatusBadge status={status} />}
+          </div>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Manage collision-free slots, run your patient queue, issue prescriptions,
-            and inspect MongoDB aggregation analytics.
+            Submit your doctor verification request, publish your time schedule
+            once approved, and manage all booked patients.
           </p>
         </div>
 
@@ -238,11 +388,73 @@ function OperatorDashboardInner() {
         </button>
       </div>
 
+      {/* Live Verification Status Banner */}
+      {!loading && user?.role !== "admin" && (
+        <div className="mt-6">
+          {isVerifiedDoctor ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-5 py-3.5 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span>
+                  <strong>Approved & Live!</strong> Your profile appears on the
+                  CareSync homepage and directory. Publish time slots below so
+                  patients can book you.
+                </span>
+              </div>
+            </div>
+          ) : status === "rejected" ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 px-5 py-3.5 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
+              <div className="flex items-center gap-2.5">
+                <XCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
+                <span>
+                  <strong>Application Denied.</strong> Please review and update
+                  your credentials below, then re-submit for admin review.
+                </span>
+              </div>
+            </div>
+          ) : status === "suspended" ? (
+            <div className="flex items-center gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/90 px-5 py-3.5 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
+              <Lock className="h-5 w-5 shrink-0" />
+              <span>
+                <strong>Profile Suspended.</strong> Please contact CareSync
+                support for assistance.
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-3.5 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              <div className="flex items-center gap-2.5">
+                <Clock className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span>
+                  <strong>Pending Admin Approval.</strong> Complete and submit
+                  your doctor request form below. Once the admin approves your
+                  application, your Time Schedule form will unlock automatically.
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="mt-7 flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         {(
           [
-            { id: "slots", label: "Manage Schedule & Slots", icon: CalendarPlus },
-            { id: "queue", label: "My Patients Queue", icon: ClipboardList },
+            {
+              id: "application",
+              label: isVerifiedDoctor ? "Doctor Profile" : "Doctor Request Form",
+              icon: FileCheck2,
+            },
+            {
+              id: "slots",
+              label: isVerifiedDoctor
+                ? "Time Schedule & Slots"
+                : "Time Schedule (Locked)",
+              icon: isVerifiedDoctor ? CalendarPlus : Lock,
+            },
+            {
+              id: "queue",
+              label: `My Patients (${appointments.length})`,
+              icon: ClipboardList,
+            },
             { id: "analytics", label: "Analytics & Earnings", icon: BarChart3 },
           ] as const
         ).map((item) => {
@@ -255,7 +467,7 @@ function OperatorDashboardInner() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition",
                 tab === item.id
-                  ? "bg-teal-600 text-white"
+                  ? "btn-gradient text-white"
                   : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               )}
             >
@@ -268,141 +480,387 @@ function OperatorDashboardInner() {
 
       {loading && (
         <div className="flex items-center justify-center py-16 text-sm text-slate-500">
-          <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" />
-          Loading operator workspace...
+          <Loader2 className="mr-2 h-5 w-5 animate-spin text-indigo-600" />
+          Loading doctor workspace...
         </div>
       )}
 
-      {!loading && tab === "slots" && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <form
-            onSubmit={handleCreateSlot}
-            className="surface-card space-y-4 rounded-3xl p-6 lg:col-span-4"
-          >
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Create Consultation Slot
+      {/* TAB 1: DOCTOR REQUEST / APPLICATION FORM */}
+      {!loading && tab === "application" && (
+        <form
+          onSubmit={handleSubmitApplication}
+          className="surface-card mt-6 max-w-4xl space-y-5 rounded-3xl p-6 sm:p-8"
+        >
+          <div>
+            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+              {isVerifiedDoctor
+                ? "Update Your Public Doctor Profile"
+                : "Submit Request to Become a Verified Doctor"}
             </h2>
-            <p className="text-xs text-slate-500">
-              Doctor ID, name, and clinic affiliation are automatically injected from
-              your verified session token.
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Admin reviews your BMDC/medical registration number, clinic
+              affiliation, and specialty before granting schedule access and
+              listing you on the CareSync homepage.
             </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Department *
+              </label>
+              <select
+                value={appDepartment}
+                onChange={(e) => setAppDepartment(e.target.value)}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              >
+                {DEPARTMENTS.map((d) => (
+                  <option key={d.slug} value={d.name}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold">Date</label>
+              <label className="mb-1 block text-xs font-semibold">
+                Specialty / Title *
+              </label>
               <input
-                type="date"
+                type="text"
                 required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                value={appSpecialty}
+                onChange={(e) => setAppSpecialty(e.target.value)}
+                placeholder="e.g. Interventional Cardiologist"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Start</label>
-                <input
-                  type="time"
-                  required
-                  value={startTime}
-                  onChange={(e) => setStartTime(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">End</label>
-                <input
-                  type="time"
-                  required
-                  value={endTime}
-                  onChange={(e) => setEndTime(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
-                />
-              </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Medical Registration / BMDC No. *
+              </label>
+              <input
+                type="text"
+                required
+                value={appRegNo}
+                onChange={(e) => setAppRegNo(e.target.value)}
+                placeholder="e.g. BMDC-A-65432"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Fee ($)</label>
-                <input
-                  type="number"
-                  min={0}
-                  required
-                  value={consultationFee}
-                  onChange={(e) => setConsultationFee(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold">Mode</label>
-                <select
-                  value={mode}
-                  onChange={(e) => setMode(e.target.value as ConsultationMode)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
-                >
-                  <option value="Online">Online</option>
-                  <option value="In-Person">In-Person</option>
-                </select>
-              </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Qualifications (comma-separated) *
+              </label>
+              <input
+                type="text"
+                required
+                value={appQualifications}
+                onChange={(e) => setAppQualifications(e.target.value)}
+                placeholder="e.g. MBBS, FCPS (Medicine), MD"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
             </div>
 
-            <button
-              type="submit"
-              disabled={creatingSlot}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-teal-600 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
-            >
-              <Plus className="h-4 w-4" />
-              {creatingSlot ? "Adding Slot..." : "Publish Slot"}
-            </button>
-          </form>
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Hospital / Clinic Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={appClinicName}
+                onChange={(e) => setAppClinicName(e.target.value)}
+                placeholder="e.g. Square Heart Institute"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
 
-          <div className="space-y-3 lg:col-span-8">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Published Slots ({slots.length})
-            </h2>
-            {slots.length === 0 ? (
-              <div className="surface-card rounded-2xl p-10 text-center text-sm text-slate-500">
-                No slots created yet. Use the form on the left to open your schedule.
-              </div>
-            ) : (
-              <div className="grid gap-3 sm:grid-cols-2">
-                {slots.map((slot) => (
-                  <div
-                    key={slot._id}
-                    className="surface-card flex items-start justify-between rounded-2xl p-4"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-slate-900 dark:text-white">
-                          {formatDate(slot.date)}
-                        </span>
-                        <StatusBadge status={slot.status} />
-                      </div>
-                      <p className="mt-1 text-xs font-medium text-teal-600 dark:text-teal-400">
-                        {formatTime12h(slot.startTime)} – {formatTime12h(slot.endTime)}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {slot.mode} • {formatCurrency(slot.consultationFee)}
-                      </p>
-                    </div>
-                    {slot.status === "Available" && (
-                      <button
-                        type="button"
-                        onClick={() => setSlotToDelete(slot)}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                        aria-label="Delete slot"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                City / Location *
+              </label>
+              <input
+                type="text"
+                list="caresync-cities"
+                required
+                value={appLocation}
+                onChange={(e) => setAppLocation(e.target.value)}
+                placeholder="Dhaka"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+              <datalist id="caresync-cities">
+                {POPULAR_CITIES.map((c) => (
+                  <option key={c} value={c} />
                 ))}
-              </div>
-            )}
+              </datalist>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Years of Experience *
+              </label>
+              <input
+                type="number"
+                min={0}
+                max={80}
+                required
+                value={appExpYears}
+                onChange={(e) => setAppExpYears(e.target.value)}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Consultation Fee (৳ BDT) *
+              </label>
+              <input
+                type="number"
+                min={50}
+                required
+                value={appFee}
+                onChange={(e) => setAppFee(e.target.value)}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
           </div>
-        </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold">
+              Consultation Modes
+            </label>
+            <div className="flex gap-3">
+              {(["Online", "In-Person"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => toggleAppMode(m)}
+                  className={cn(
+                    "rounded-xl border px-4 py-2 text-xs font-semibold transition",
+                    appModes.includes(m)
+                      ? "border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                      : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                  )}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold">
+              License / Certificate Document URL (optional)
+            </label>
+            <input
+              type="url"
+              value={appLicenseUrl}
+              onChange={(e) => setAppLicenseUrl(e.target.value)}
+              placeholder="https://i.ibb.co/..."
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold">
+              Professional Bio
+            </label>
+            <textarea
+              rows={3}
+              value={appBio}
+              onChange={(e) => setAppBio(e.target.value)}
+              placeholder="Briefly describe your clinical focus and patient care experience..."
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={savingApp}
+            className="btn-gradient inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold text-white disabled:opacity-60"
+          >
+            <FileCheck2 className="h-4 w-4" />
+            {savingApp
+              ? "Submitting..."
+              : isVerifiedDoctor
+                ? "Save Profile Changes"
+                : status === "rejected"
+                  ? "Re-submit Application for Review"
+                  : "Submit Doctor Application"}
+          </button>
+        </form>
       )}
 
+      {/* TAB 2: TIME SCHEDULE & SLOTS (GATED UNTIL ADMIN APPROVAL) */}
+      {!loading && tab === "slots" && (
+        <>
+          {!isVerifiedDoctor ? (
+            <div className="surface-card mt-6 flex flex-col items-center justify-center rounded-3xl p-12 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300">
+                <Lock className="h-7 w-7" />
+              </div>
+              <h2 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">
+                Time Schedule Unlocks After Admin Approval
+              </h2>
+              <p className="mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
+                Submit your doctor request form first. Once the admin reviews and
+                approves your credentials, you can publish consultation slots and
+                appear on the homepage.
+              </p>
+              <button
+                type="button"
+                onClick={() => setTab("application")}
+                className="btn-gradient mt-6 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+              >
+                Open Doctor Request Form
+              </button>
+            </div>
+          ) : (
+            <div className="mt-6 grid gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={handleCreateSlot}
+                className="surface-card space-y-4 rounded-3xl p-6 lg:col-span-4"
+              >
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                  Create Consultation Slot
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Doctor ID, name, and clinic affiliation are automatically
+                  injected from your approved session.
+                </p>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold">Date</label>
+                  <input
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold">
+                      Start
+                    </label>
+                    <input
+                      type="time"
+                      required
+                      value={startTime}
+                      onChange={(e) => setStartTime(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold">End</label>
+                    <input
+                      type="time"
+                      required
+                      value={endTime}
+                      onChange={(e) => setEndTime(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold">
+                      Fee (৳ BDT)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      required
+                      value={consultationFee}
+                      onChange={(e) => setConsultationFee(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold">
+                      Mode
+                    </label>
+                    <select
+                      value={mode}
+                      onChange={(e) =>
+                        setMode(e.target.value as ConsultationMode)
+                      }
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    >
+                      <option value="Online">Online</option>
+                      <option value="In-Person">In-Person</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={creatingSlot}
+                  className="btn-gradient inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white disabled:opacity-60"
+                >
+                  <Plus className="h-4 w-4" />
+                  {creatingSlot ? "Adding Slot..." : "Publish Slot"}
+                </button>
+              </form>
+
+              <div className="space-y-3 lg:col-span-8">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                  Published Slots ({slots.length})
+                </h2>
+                {slots.length === 0 ? (
+                  <div className="surface-card rounded-2xl p-10 text-center text-sm text-slate-500">
+                    No slots created yet. Use the form on the left to open your
+                    schedule.
+                  </div>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {slots.map((slot) => (
+                      <div
+                        key={slot._id}
+                        className="surface-card flex items-start justify-between rounded-2xl p-4"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-bold text-slate-900 dark:text-white">
+                              {formatDate(slot.date)}
+                            </span>
+                            <StatusBadge status={slot.status} />
+                          </div>
+                          <p className="mt-1 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                            {formatTime12h(slot.startTime)} –{" "}
+                            {formatTime12h(slot.endTime)}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-500">
+                            {slot.mode} • {formatCurrency(slot.consultationFee)}
+                          </p>
+                        </div>
+                        {slot.status === "Available" && (
+                          <button
+                            type="button"
+                            onClick={() => setSlotToDelete(slot)}
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                            aria-label="Delete slot"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* TAB 3: MY PATIENTS QUEUE */}
       {!loading && tab === "queue" && (
         <div className="mt-6 space-y-4">
           {appointments.length === 0 ? (
@@ -435,10 +893,13 @@ function OperatorDashboardInner() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  {(appt.status === "Pending" || appt.status === "Confirmed") && (
+                  {(appt.status === "Pending" ||
+                    appt.status === "Confirmed") && (
                     <button
                       type="button"
-                      onClick={() => updateAppointmentStatus(appt._id, "In-Progress")}
+                      onClick={() =>
+                        updateAppointmentStatus(appt._id, "In-Progress")
+                      }
                       className="rounded-xl bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700"
                     >
                       Start Consultation
@@ -447,7 +908,9 @@ function OperatorDashboardInner() {
                   {appt.status === "In-Progress" && (
                     <button
                       type="button"
-                      onClick={() => updateAppointmentStatus(appt._id, "Completed")}
+                      onClick={() =>
+                        updateAppointmentStatus(appt._id, "Completed")
+                      }
                       className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                     >
                       Mark Completed
@@ -459,7 +922,7 @@ function OperatorDashboardInner() {
                       setRxAppt(appt);
                       setNotes(appt.consultationNotes || "");
                     }}
-                    className="rounded-xl border border-teal-300 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:border-teal-500/40 dark:text-teal-300"
+                    className="rounded-xl border border-indigo-300 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-indigo-500/40 dark:text-indigo-300"
                   >
                     Write Prescription
                   </button>
@@ -470,12 +933,13 @@ function OperatorDashboardInner() {
         </div>
       )}
 
+      {/* TAB 4: ANALYTICS */}
       {!loading && tab === "analytics" && (
         <div className="mt-6 space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="surface-card rounded-2xl p-5">
               <p className="text-xs font-medium text-slate-500">Total Revenue</p>
-              <p className="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">
+              <p className="mt-1 text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
                 {formatCurrency(analytics?.totalRevenue || 0)}
               </p>
             </div>
@@ -501,7 +965,7 @@ function OperatorDashboardInner() {
 
           <div className="surface-card rounded-3xl p-6">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              Monthly Consultation Volume & Revenue (MongoDB Aggregation)
+              Monthly Consultation Volume & Revenue
             </h2>
             <div className="mt-4 h-72 w-full">
               {analytics?.monthlyVolume && analytics.monthlyVolume.length > 0 ? (
@@ -511,13 +975,21 @@ function OperatorDashboardInner() {
                     <XAxis dataKey="month" fontSize={12} />
                     <YAxis fontSize={12} />
                     <Tooltip />
-                    <Bar dataKey="appointments" fill="#0d9488" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="revenue" fill="#0284c7" radius={[6, 6, 0, 0]} />
+                    <Bar
+                      dataKey="appointments"
+                      fill="#4f46e5"
+                      radius={[6, 6, 0, 0]}
+                    />
+                    <Bar
+                      dataKey="revenue"
+                      fill="#0284c7"
+                      radius={[6, 6, 0, 0]}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
                 <div className="flex h-full items-center justify-center text-sm text-slate-500">
-                  Connect the backend aggregation endpoint (GET /api/analytics/operator) to visualize monthly metrics.
+                  No consultation analytics yet.
                 </div>
               )}
             </div>
@@ -597,7 +1069,7 @@ function OperatorDashboardInner() {
               <button
                 type="submit"
                 disabled={savingRx}
-                className="rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+                className="btn-gradient rounded-xl px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
               >
                 {savingRx ? "Saving..." : "Issue Prescription"}
               </button>

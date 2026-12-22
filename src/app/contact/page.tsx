@@ -50,7 +50,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+        <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
           24/7 Care Desk
         </p>
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -90,11 +90,11 @@ export default function ContactPage() {
               >
                 <div className="flex items-center gap-2.5">
                   {item.value.includes("@") ? (
-                    <Mail className="h-4 w-4 text-teal-600" />
+                    <Mail className="h-4 w-4 text-indigo-600" />
                   ) : (
                     <PhoneCall
                       className={
-                        item.urgent ? "h-4 w-4 text-rose-600" : "h-4 w-4 text-teal-600"
+                        item.urgent ? "h-4 w-4 text-rose-600" : "h-4 w-4 text-indigo-600"
                       }
                     />
                   )}
@@ -117,7 +117,7 @@ export default function ContactPage() {
 
           <div className="surface-card overflow-hidden rounded-3xl">
             <div className="flex items-center gap-2 px-5 py-3 text-sm font-bold text-slate-900 dark:text-white">
-              <MapPin className="h-4 w-4 text-teal-600" />
+              <MapPin className="h-4 w-4 text-indigo-600" />
               CareSync Flagship Coordination Hub
             </div>
             <div className="h-56 w-full bg-slate-100 dark:bg-slate-800">
@@ -157,7 +157,7 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
 
@@ -171,7 +171,7 @@ export default function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             </div>
@@ -186,7 +186,7 @@ export default function ContactPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g., Rescheduling a Cardiology appointment"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
@@ -200,14 +200,14 @@ export default function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe your question or booking reference (avoid sharing sensitive passwords)..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-6 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60 sm:w-auto"
             >
               <Send className="h-4 w-4" />
               {submitting ? "Submitting Ticket..." : "Send Support Ticket"}

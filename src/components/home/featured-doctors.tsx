@@ -101,7 +101,7 @@ export function FeaturedDoctorsSection() {
           <button
             type="button"
             onClick={loadDoctors}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
             <RefreshCw className="h-4 w-4" />
             Retry Connection

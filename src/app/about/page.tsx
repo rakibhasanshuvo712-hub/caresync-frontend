@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:px-6 lg:px-8">
       <section className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+        <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
           About CareSync Health
         </p>
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
@@ -40,7 +40,7 @@ export default function AboutPage() {
 
       <section className="grid gap-6 md:grid-cols-2">
         <div className="surface-card rounded-3xl p-8">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
             <Target className="h-6 w-6" />
           </div>
           <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
@@ -69,7 +69,7 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400">
+        <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
           <Award className="h-5 w-5" />
           <p className="text-xs font-bold uppercase tracking-widest">
             Medical Leadership
@@ -81,7 +81,7 @@ export default function AboutPage() {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {ADVISORY_TEAM.map((member) => (
             <div key={member.name} className="surface-card rounded-2xl p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 text-sm font-bold text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-600 text-sm font-bold text-white">
                 {member.name
                   .replace(/^Dr\.\s*/, "")
                   .split(/\s+/)
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
                 {member.name}
               </h3>
-              <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
+              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                 {member.role}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -107,7 +107,7 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400">
+        <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
           <Building2 className="h-5 w-5" />
           <p className="text-xs font-bold uppercase tracking-widest">
             Hospital & Diagnostic Network
@@ -123,7 +123,7 @@ export default function AboutPage() {
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   {center.name}
                 </h3>
-                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
+                <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                   {center.city}
                 </span>
               </div>
@@ -135,8 +135,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-teal-200 bg-teal-50/70 p-8 dark:border-teal-500/30 dark:bg-teal-500/10">
-        <div className="flex items-center gap-2 text-teal-700 dark:text-teal-300">
+      <section className="rounded-3xl border border-indigo-200 bg-indigo-50/70 p-8 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+        <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300">
           <ShieldCheck className="h-5 w-5" />
           <p className="text-xs font-bold uppercase tracking-widest">
             Quality & Safety
@@ -148,7 +148,7 @@ export default function AboutPage() {
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {CLINICAL_STANDARDS.map((item) => (
             <div key={item.title} className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-400" />
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   {item.title}
@@ -163,13 +163,13 @@ export default function AboutPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/doctors"
-            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
+            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
             Find Verified Specialists
           </Link>
           <Link
             href="/contact"
-            className="rounded-xl border border-teal-300 bg-white px-5 py-2.5 text-sm font-semibold text-teal-800 transition hover:bg-teal-50 dark:border-teal-500/40 dark:bg-slate-900 dark:text-teal-300"
+            className="rounded-xl border border-indigo-300 bg-white px-5 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-50 dark:border-indigo-500/40 dark:bg-slate-900 dark:text-indigo-300"
           >
             Contact Support Desk
           </Link>

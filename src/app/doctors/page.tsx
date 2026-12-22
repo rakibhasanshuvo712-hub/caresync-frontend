@@ -111,7 +111,7 @@ function DoctorsCatalogInner() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             Specialist Directory
           </p>
           <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
@@ -134,7 +134,7 @@ function DoctorsCatalogInner() {
       >
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-teal-600" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-600" />
             Filter & Sort Specialists
           </div>
           <button
@@ -155,7 +155,7 @@ function DoctorsCatalogInner() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, condition, clinic..."
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -166,7 +166,7 @@ function DoctorsCatalogInner() {
               setPage(1);
             }}
             aria-label="Filter by department"
-            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <option value="">All Departments</option>
             {DEPARTMENTS.map((dept) => (
@@ -183,7 +183,7 @@ function DoctorsCatalogInner() {
               setPage(1);
             }}
             aria-label="Filter by location"
-            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <option value="">All Locations</option>
             {POPULAR_CITIES.map((city) => (
@@ -200,7 +200,7 @@ function DoctorsCatalogInner() {
               value={minFee}
               onChange={(e) => setMinFee(e.target.value)}
               placeholder="Min $"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             <input
               type="number"
@@ -208,7 +208,7 @@ function DoctorsCatalogInner() {
               value={maxFee}
               onChange={(e) => setMaxFee(e.target.value)}
               placeholder="Max $"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -219,7 +219,7 @@ function DoctorsCatalogInner() {
               setPage(1);
             }}
             aria-label="Sort specialists"
-            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <option value="rating_desc">Top Rated</option>
             <option value="fee_asc">Fee: Low to High</option>
@@ -231,7 +231,7 @@ function DoctorsCatalogInner() {
         <div className="mt-4 flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-teal-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
             <Filter className="h-4 w-4" />
             Apply Filters
@@ -258,7 +258,7 @@ function DoctorsCatalogInner() {
           <button
             type="button"
             onClick={fetchDoctors}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             <RefreshCw className="h-4 w-4" />
             Try Again
@@ -277,7 +277,7 @@ function DoctorsCatalogInner() {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 rounded-xl bg-teal-600 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="mt-5 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             Reset All Filters
           </button>

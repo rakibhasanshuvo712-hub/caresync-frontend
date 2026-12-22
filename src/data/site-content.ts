@@ -65,7 +65,7 @@ export const DEPARTMENTS: DepartmentMeta[] = [
     slug: "General Medicine",
     description: "Comprehensive primary care, metabolic screenings, and acute illness triage.",
     iconName: "Stethoscope",
-    colorClass: "text-teal-600 bg-teal-50 dark:bg-teal-500/15 dark:text-teal-300",
+    colorClass: "text-indigo-600 bg-indigo-50 dark:bg-indigo-500/15 dark:text-indigo-300",
     commonConditions: ["Annual checkup", "Diabetes review", "Flu & fatigue"],
     avgWait: "Under 2 hrs",
   },

@@ -65,12 +65,12 @@ export function HeroSection() {
               className="surface-card mt-8 grid gap-3 rounded-2xl p-3 shadow-lg shadow-slate-900/5 sm:grid-cols-12"
             >
               <div className="relative sm:col-span-5">
-                <Stethoscope className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-teal-600" />
+                <Stethoscope className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-600" />
                 <select
                   value={specialty}
                   onChange={(e) => setSpecialty(e.target.value)}
                   aria-label="Select specialty"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <option value="">All Specialties</option>
                   {DEPARTMENTS.map((dept) => (
@@ -87,7 +87,7 @@ export function HeroSection() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   aria-label="Select city or mode"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <option value="">Any City / Online</option>
                   {POPULAR_CITIES.map((city) => (
@@ -165,7 +165,7 @@ export function HeroSection() {
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">Doctors</p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
-                    <p className="text-sm font-bold text-teal-600 dark:text-teal-400">98.4%</p>
+                    <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">98.4%</p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">Satisfaction</p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">

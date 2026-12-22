@@ -63,7 +63,8 @@ export function Navbar() {
         : "/dashboard/patient";
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
+    <header className="sticky top-0 z-40 w-full border-b border-indigo-200/40 bg-white/80 backdrop-blur-xl dark:border-indigo-500/15 dark:bg-slate-950/80">
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 
@@ -120,7 +121,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white py-1 pl-1 pr-2.5 text-left transition hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-500/50"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white py-1 pl-1 pr-2.5 text-left transition hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-500/50"
                 aria-expanded={dropdownOpen}
                 aria-haspopup="menu"
               >
@@ -132,7 +133,7 @@ export function Navbar() {
                     className="h-8 w-8 rounded-lg object-cover"
                   />
                 ) : (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-xs font-bold text-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
                     {getInitials(user.name)}
                   </span>
                 )}
@@ -140,7 +141,7 @@ export function Navbar() {
                   <span className="max-w-[120px] truncate text-xs font-semibold text-slate-900 dark:text-white">
                     {user.name}
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-wide text-teal-600 dark:text-teal-400">
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
                     {getRoleLabel(user.role)}
                   </span>
                 </span>
@@ -159,7 +160,7 @@ export function Navbar() {
                     <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                       {user.email}
                     </p>
-                    <span className="mt-1.5 inline-flex rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
+                    <span className="mt-1.5 inline-flex rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                       {getRoleLabel(user.role)}
                     </span>
                   </div>
@@ -169,7 +170,7 @@ export function Navbar() {
                       href={dashboardHref}
                       className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
-                      <LayoutDashboard className="h-4 w-4 text-teal-600" />
+                      <LayoutDashboard className="h-4 w-4 text-indigo-600" />
                       Dashboard
                     </Link>
                     <Link
@@ -252,7 +253,7 @@ export function Navbar() {
               </Link>
               <Link
                 href="/register"
-                className="rounded-xl bg-teal-600 py-2.5 text-center text-sm font-semibold text-white"
+                className="rounded-xl bg-indigo-600 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Register
               </Link>

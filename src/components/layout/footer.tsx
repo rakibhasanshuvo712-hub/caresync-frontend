@@ -77,27 +77,27 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <Link href="/doctors" className="transition hover:text-teal-600">
+                <Link href="/doctors" className="transition hover:text-indigo-600">
                   Find Specialists
                 </Link>
               </li>
               <li>
-                <Link href="/ai-assistant" className="transition hover:text-teal-600">
+                <Link href="/ai-assistant" className="transition hover:text-indigo-600">
                   AI Health Assistant
                 </Link>
               </li>
               <li>
-                <Link href="/#departments" className="transition hover:text-teal-600">
+                <Link href="/#departments" className="transition hover:text-indigo-600">
                   Clinics & Departments
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition hover:text-teal-600">
+                <Link href="/about" className="transition hover:text-indigo-600">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="transition hover:text-teal-600">
+                <Link href="/contact" className="transition hover:text-indigo-600">
                   Contact & Emergency Help
                 </Link>
               </li>
@@ -110,22 +110,22 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <Link href="/dashboard/patient" className="transition hover:text-teal-600">
+                <Link href="/dashboard/patient" className="transition hover:text-indigo-600">
                   Patient Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/operator" className="transition hover:text-teal-600">
+                <Link href="/dashboard/operator" className="transition hover:text-indigo-600">
                   Specialist / Clinic Portal
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/admin" className="transition hover:text-teal-600">
+                <Link href="/dashboard/admin" className="transition hover:text-indigo-600">
                   Admin Console
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="transition hover:text-teal-600">
+                <Link href="/register" className="transition hover:text-indigo-600">
                   Join as a Specialist
                 </Link>
               </li>

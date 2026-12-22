@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Stethoscope } from "lucide-react";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
@@ -48,6 +50,14 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <Link
+            href="/ai-assistant"
+            aria-label="Ask AI Health Assistant"
+            className="btn-gradient fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-white shadow-xl shadow-teal-900/25"
+          >
+            <Stethoscope className="h-4 w-4" />
+            <span className="hidden sm:inline">Ask CareSync AI</span>
+          </Link>
         </AppProviders>
       </body>
     </html>

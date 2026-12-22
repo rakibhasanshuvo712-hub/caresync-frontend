@@ -6,16 +6,16 @@ import { HOW_IT_WORKS_STEPS } from "@/data/site-content";
 
 const STEP_ICONS = [Search, CalendarClock, CreditCard, Video];
 const STEP_COLORS = [
-  "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
-  "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300",
+  "bg-teal-100 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300",
+  "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300",
   "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
   "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
 ];
 const STEP_ACCENTS = [
-  "from-indigo-500 to-violet-500",
-  "from-violet-500 to-fuchsia-500",
-  "from-sky-500 to-indigo-500",
-  "from-emerald-500 to-sky-500",
+  "from-teal-500 to-cyan-500",
+  "from-cyan-500 to-sky-500",
+  "from-sky-500 to-blue-500",
+  "from-emerald-500 to-teal-500",
 ];
 
 export function HowItWorksSection() {
@@ -31,8 +31,8 @@ export function HowItWorksSection() {
         transition={{ duration: 0.45 }}
         className="mx-auto max-w-2xl text-center"
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-          Simple Care Workflow
+        <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+          Patient Care Journey
         </p>
         <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
           How CareSync Works
@@ -54,14 +54,14 @@ export function HowItWorksSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/10 dark:hover:border-indigo-500/40"
+              className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1.5 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-900/10 dark:hover:border-teal-500/40"
             >
               <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent}`} />
               <div className="flex items-center justify-between">
                 <span className={`flex h-12 w-12 items-center justify-center rounded-2xl transition duration-300 group-hover:scale-110 ${color}`}>
                   <Icon className="h-5 w-5" />
                 </span>
-                <span className="text-3xl font-extrabold text-slate-200 transition group-hover:text-indigo-200 dark:text-slate-800 dark:group-hover:text-indigo-900">
+                <span className="text-3xl font-extrabold text-slate-200 transition group-hover:text-teal-200 dark:text-slate-800 dark:group-hover:text-teal-900">
                   {item.step}
                 </span>
               </div>

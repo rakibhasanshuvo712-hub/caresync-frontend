@@ -19,6 +19,7 @@
 }
 
 :root {
+  color-scheme: light;
   --bg-page: #f5f9fa;
   --bg-surface: #ffffff;
   --bg-muted: #ecf5f6;
@@ -28,12 +29,26 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg-page: #06131a;
   --bg-surface: #0b1e27;
   --bg-muted: #122c38;
   --text-primary: #f1f8fa;
   --text-secondary: #92adb8;
   --border-subtle: #183642;
+}
+
+.dark select,
+.dark select option,
+.dark select optgroup {
+  background-color: #0b1e27;
+  color: #f1f8fa;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  color-scheme: dark;
 }
 
 html {

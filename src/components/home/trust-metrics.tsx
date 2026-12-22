@@ -33,7 +33,7 @@ export function TrustMetricsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 p-8 text-white shadow-2xl shadow-indigo-900/20 sm:p-10"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-700 via-cyan-700 to-sky-700 p-8 text-white shadow-2xl shadow-teal-900/20 sm:p-10"
         >
           <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-sky-300/20 blur-2xl" />
@@ -46,7 +46,7 @@ export function TrustMetricsSection() {
                 <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">
                   {metric.value}
                 </p>
-                <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-100">
+                <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-teal-100">
                   {metric.label}
                 </p>
               </div>
@@ -56,7 +56,7 @@ export function TrustMetricsSection() {
 
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
               Patient & Clinician Voices
             </p>
             <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
@@ -75,7 +75,7 @@ export function TrustMetricsSection() {
               </Link>
               <Link
                 href="/about"
-                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50/50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Our Clinical Standards
               </Link>
@@ -83,9 +83,9 @@ export function TrustMetricsSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="surface-card relative overflow-hidden rounded-3xl p-8 shadow-lg shadow-indigo-500/5">
-              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500" />
-              <Quote className="h-9 w-9 text-indigo-200 dark:text-indigo-800" />
+            <div className="surface-card relative overflow-hidden rounded-3xl p-8 shadow-lg shadow-teal-900/5">
+              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-sky-500" />
+              <Quote className="h-9 w-9 text-teal-200 dark:text-teal-800" />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeIndex}
@@ -118,7 +118,7 @@ export function TrustMetricsSection() {
                         type="button"
                         onClick={prev}
                         aria-label="Previous testimonial"
-                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-teal-400 hover:text-teal-600 dark:border-slate-700 dark:text-slate-300"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -126,7 +126,7 @@ export function TrustMetricsSection() {
                         type="button"
                         onClick={next}
                         aria-label="Next testimonial"
-                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-teal-400 hover:text-teal-600 dark:border-slate-700 dark:text-slate-300"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>

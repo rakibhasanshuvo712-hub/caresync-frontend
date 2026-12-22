@@ -26,7 +26,7 @@ export function RouteGuard({ children, allowedRoles }: RouteGuardProps) {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
         <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
           Verifying your secure session...
         </p>
@@ -53,7 +53,7 @@ export function RouteGuard({ children, allowedRoles }: RouteGuardProps) {
         <div className="mt-6 flex gap-3">
           <Link
             href={getDashboardPath(user.role)}
-            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
           >
             Go to My Dashboard
           </Link>

@@ -125,7 +125,7 @@ function AdminDashboardInner() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
             Administration Console
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -178,7 +178,7 @@ function AdminDashboardInner() {
 
       {loading && (
         <div className="flex items-center justify-center py-16 text-sm text-slate-500">
-          <Loader2 className="mr-2 h-5 w-5 animate-spin text-indigo-600" />
+          <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" />
           Loading platform metrics...
         </div>
       )}
@@ -188,7 +188,7 @@ function AdminDashboardInner() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="surface-card rounded-2xl p-5">
               <p className="text-xs font-medium text-slate-500">Platform Revenue</p>
-              <p className="mt-1 text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+              <p className="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">
                 {formatCurrency(overview?.totalRevenue || 0)}
               </p>
             </div>

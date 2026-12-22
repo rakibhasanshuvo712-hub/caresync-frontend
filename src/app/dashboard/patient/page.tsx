@@ -130,7 +130,7 @@ function PatientDashboardInner() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
             Patient Portal
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -153,7 +153,7 @@ function PatientDashboardInner() {
           </button>
           <Link
             href="/doctors"
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            className="rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
           >
             + Book Specialist
           </Link>
@@ -169,7 +169,7 @@ function PatientDashboardInner() {
         </div>
         <div className="surface-card rounded-2xl p-5">
           <p className="text-xs font-medium text-slate-500">Total Appointments</p>
-          <p className="mt-1 text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+          <p className="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">
             {appointments.length}
           </p>
         </div>
@@ -198,7 +198,7 @@ function PatientDashboardInner() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition",
                 tab === item.id
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-teal-600 text-white"
                   : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               )}
             >
@@ -211,7 +211,7 @@ function PatientDashboardInner() {
 
       {loading && (
         <div className="flex items-center justify-center py-16 text-sm text-slate-500">
-          <Loader2 className="mr-2 h-5 w-5 animate-spin text-indigo-600" />
+          <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" />
           Loading your records...
         </div>
       )}
@@ -225,7 +225,7 @@ function PatientDashboardInner() {
               </p>
               <Link
                 href="/doctors"
-                className="mt-4 inline-block rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white"
+                className="mt-4 inline-block rounded-xl bg-teal-600 px-5 py-2 text-sm font-semibold text-white"
               >
                 Find a Specialist
               </Link>
@@ -244,7 +244,7 @@ function PatientDashboardInner() {
                     <StatusBadge status={appt.status} />
                     <StatusBadge status={appt.paymentStatus} />
                   </div>
-                  <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                  <p className="text-xs font-medium text-teal-600 dark:text-teal-400">
                     {appt.doctorSpecialty || "Specialist"} • {appt.clinicAffiliation}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -264,7 +264,7 @@ function PatientDashboardInner() {
                     <button
                       type="button"
                       onClick={() => handlePayNow(appt)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700"
                     >
                       <CreditCard className="h-3.5 w-3.5" />
                       Pay Now
@@ -362,7 +362,7 @@ function PatientDashboardInner() {
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   {doc.name}
                 </h3>
-                <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
                   {doc.specialty}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -371,7 +371,7 @@ function PatientDashboardInner() {
                 <div className="mt-4 flex items-center gap-2">
                   <Link
                     href={`/doctors/${doc._id}`}
-                    className="flex-1 rounded-xl bg-indigo-600 py-2 text-center text-xs font-semibold text-white hover:bg-indigo-700"
+                    className="flex-1 rounded-xl bg-teal-600 py-2 text-center text-xs font-semibold text-white hover:bg-teal-700"
                   >
                     Book Now
                   </Link>

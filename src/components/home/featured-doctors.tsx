@@ -42,7 +42,7 @@ export function FeaturedDoctorsSection() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
             Top-Rated & Verified
           </p>
           <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -120,7 +120,7 @@ export function FeaturedDoctorsSection() {
           <button
             type="button"
             onClick={loadDoctors}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700"
           >
             <RefreshCw className="h-4 w-4" />
             Retry Connection

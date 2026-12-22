@@ -363,7 +363,7 @@ function OperatorDashboardInner() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
             Specialist / Doctor Portal
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -480,7 +480,7 @@ function OperatorDashboardInner() {
 
       {loading && (
         <div className="flex items-center justify-center py-16 text-sm text-slate-500">
-          <Loader2 className="mr-2 h-5 w-5 animate-spin text-indigo-600" />
+          <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" />
           Loading doctor workspace...
         </div>
       )}
@@ -641,7 +641,7 @@ function OperatorDashboardInner() {
                   className={cn(
                     "rounded-xl border px-4 py-2 text-xs font-semibold transition",
                     appModes.includes(m)
-                      ? "border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                      ? "border-teal-500 bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300"
                       : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
                   )}
                 >
@@ -699,7 +699,7 @@ function OperatorDashboardInner() {
         <>
           {!isVerifiedDoctor ? (
             <div className="surface-card mt-6 flex flex-col items-center justify-center rounded-3xl p-12 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-teal-600 dark:bg-teal-500/20 dark:text-teal-300">
                 <Lock className="h-7 w-7" />
               </div>
               <h2 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">
@@ -832,7 +832,7 @@ function OperatorDashboardInner() {
                             </span>
                             <StatusBadge status={slot.status} />
                           </div>
-                          <p className="mt-1 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                          <p className="mt-1 text-xs font-medium text-teal-600 dark:text-teal-400">
                             {formatTime12h(slot.startTime)} –{" "}
                             {formatTime12h(slot.endTime)}
                           </p>
@@ -922,7 +922,7 @@ function OperatorDashboardInner() {
                       setRxAppt(appt);
                       setNotes(appt.consultationNotes || "");
                     }}
-                    className="rounded-xl border border-indigo-300 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-indigo-500/40 dark:text-indigo-300"
+                    className="rounded-xl border border-teal-300 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:border-teal-500/40 dark:text-teal-300"
                   >
                     Write Prescription
                   </button>
@@ -939,7 +939,7 @@ function OperatorDashboardInner() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="surface-card rounded-2xl p-5">
               <p className="text-xs font-medium text-slate-500">Total Revenue</p>
-              <p className="mt-1 text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+              <p className="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">
                 {formatCurrency(analytics?.totalRevenue || 0)}
               </p>
             </div>

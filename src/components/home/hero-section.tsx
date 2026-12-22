@@ -29,12 +29,12 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200/80 bg-white bg-grid-medical dark:border-slate-800 dark:bg-slate-950">
-      <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-indigo-400/25 blur-3xl dark:bg-indigo-500/20" />
-      <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-violet-400/25 blur-3xl dark:bg-violet-500/20" />
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/15" />
+    <section className="relative overflow-hidden border-b border-teal-100 bg-white bg-grid-medical dark:border-slate-800 dark:bg-slate-950">
+      <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-teal-400/20 blur-3xl dark:bg-teal-500/15" />
+      <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/15" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-500/10" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -42,15 +42,15 @@ export function HeroSection() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Verified Specialists • Guaranteed Collision-Free Slots
+              BMDC-Verified Doctors • Secure SSLCommerz Checkout
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-              Modern Specialist Care,{" "}
-              <span className="animate-gradient-text bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-400 dark:to-sky-400">
-                Booked in Minutes.
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] dark:text-white">
+              Consult Trusted Doctors,{" "}
+              <span className="animate-gradient-text bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 bg-clip-text text-transparent dark:from-teal-300 dark:via-cyan-300 dark:to-sky-400">
+                Online or In-Clinic.
               </span>
             </h1>
 

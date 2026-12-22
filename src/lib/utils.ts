@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCurrency(amount: number, currency = "USD"): string {
+export function formatCurrency(amount: number, currency = "BDT"): string {
   if (currency === "BDT") {
     return `৳${Number(amount || 0).toLocaleString("en-US", {
       minimumFractionDigits: 0,
@@ -18,6 +18,46 @@ export function formatCurrency(amount: number, currency = "USD"): string {
     currency,
     maximumFractionDigits: 0,
   }).format(amount || 0);
+}
+
+const DOCTOR_PORTRAIT_MAP: Record<string, string> = {
+  "sadia": "/images/doctors/dr-sadia.jpg",
+  "nusrat": "/images/doctors/dr-nusrat.jpg",
+  "farhana": "/images/doctors/dr-farhana.jpg",
+  "mahmudul": "/images/doctors/dr-mahmudul.jpg",
+  "tanvir": "/images/doctors/dr-tanvir.jpg",
+  "rafiqul": "/images/doctors/dr-rafiqul.jpg",
+  "cardiology": "/images/doctors/dr-farhana.jpg",
+  "pediatrics": "/images/doctors/dr-nusrat.jpg",
+  "neurology": "/images/doctors/dr-tanvir.jpg",
+  "orthopedics": "/images/doctors/dr-mahmudul.jpg",
+  "dermatology": "/images/doctors/dr-rafiqul.jpg",
+  "general medicine": "/images/doctors/dr-sadia.jpg",
+};
+
+export function resolveDoctorAvatar(doctor?: {
+  name?: string;
+  department?: string;
+  avatar?: string;
+}): string {
+  if (
+    doctor?.avatar &&
+    !doctor.avatar.includes("ui-avatars.com") &&
+    (doctor.avatar.startsWith("http") || doctor.avatar.startsWith("/"))
+  ) {
+    return doctor.avatar;
+  }
+  const lowerName = (doctor?.name || "").toLowerCase();
+  for (const key of Object.keys(DOCTOR_PORTRAIT_MAP)) {
+    if (lowerName.includes(key)) {
+      return DOCTOR_PORTRAIT_MAP[key];
+    }
+  }
+  const lowerDept = (doctor?.department || "").toLowerCase();
+  if (DOCTOR_PORTRAIT_MAP[lowerDept]) {
+    return DOCTOR_PORTRAIT_MAP[lowerDept];
+  }
+  return "/images/doctors/dr-sadia.jpg";
 }
 
 export function formatDate(dateStr?: string): string {

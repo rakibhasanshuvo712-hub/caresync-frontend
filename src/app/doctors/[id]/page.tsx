@@ -26,6 +26,7 @@ import {
   formatDate,
   formatTime12h,
   getInitials,
+  resolveDoctorAvatar,
 } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -188,19 +189,13 @@ export default function DoctorDetailPage() {
         <div className="space-y-6 lg:col-span-7">
           <div className="surface-card rounded-3xl p-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-teal-500/20 to-sky-500/20">
-                {doctor.avatar ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={doctor.avatar}
-                    alt={doctor.name}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-teal-700 dark:text-teal-300">
-                    {getInitials(doctor.name)}
-                  </div>
-                )}
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500/20 to-sky-500/20 ring-2 ring-indigo-500/25">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={resolveDoctorAvatar(doctor)}
+                  alt={doctor.name}
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
 
               <div className="flex-1">

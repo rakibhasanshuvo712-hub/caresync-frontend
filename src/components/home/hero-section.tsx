@@ -30,9 +30,9 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-white bg-grid-medical dark:border-slate-800 dark:bg-slate-950">
-      <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-cyan-400/25 blur-3xl dark:bg-cyan-500/15" />
-      <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/15" />
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-500/10" />
+      <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-indigo-400/25 blur-3xl dark:bg-indigo-500/20" />
+      <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-violet-400/25 blur-3xl dark:bg-violet-500/20" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/15" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -42,14 +42,14 @@ export function HeroSection() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
               <ShieldCheck className="h-3.5 w-3.5" />
               Verified Specialists • Guaranteed Collision-Free Slots
             </div>
 
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
               Modern Specialist Care,{" "}
-              <span className="bg-gradient-to-r from-teal-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent dark:from-teal-300 dark:via-sky-400 dark:to-indigo-400">
+              <span className="animate-gradient-text bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-400 dark:to-sky-400">
                 Booked in Minutes.
               </span>
             </h1>
@@ -129,18 +129,18 @@ export function HeroSection() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="lg:col-span-5"
           >
-            <div className="relative mx-auto max-w-md space-y-4">
-              <div className="surface-card rounded-3xl p-6 shadow-xl">
+            <div className="animate-float-slow relative mx-auto max-w-md space-y-4">
+              <div className="glass-card rounded-3xl p-6 shadow-2xl shadow-indigo-500/10">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                       Live Care Preview
                     </p>
                     <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
                       Smart Triage & Booking
                     </h2>
                   </div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-500 text-white shadow-lg shadow-indigo-500/30">
                     <Bot className="h-5 w-5" />
                   </span>
                 </div>
@@ -149,8 +149,8 @@ export function HeroSection() {
                   <div className="rounded-2xl bg-slate-100 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     “I’ve had mild chest tightness and fatigue after climbing stairs for 3 days.”
                   </div>
-                  <div className="rounded-2xl border border-teal-200 bg-teal-50/80 p-3.5 text-xs leading-relaxed text-slate-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-100">
-                    <p className="font-bold text-teal-800 dark:text-teal-300">
+                  <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-3.5 text-xs leading-relaxed text-slate-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-100">
+                    <p className="font-bold text-indigo-800 dark:text-indigo-300">
                       Recommended: Cardiology Consultation
                     </p>
                     <p className="mt-1">

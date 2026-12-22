@@ -11,7 +11,7 @@ import {
   Video,
 } from "lucide-react";
 import type { Doctor } from "@/types";
-import { cn, formatCurrency, getInitials } from "@/lib/utils";
+import { cn, formatCurrency, getInitials, resolveDoctorAvatar } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 import { toast } from "sonner";
 
@@ -24,6 +24,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
   const [saving, setSaving] = React.useState(false);
 
   const isSaved = Boolean(user?.savedDoctors?.includes(doctor._id));
+  const avatarSrc = resolveDoctorAvatar(doctor);
 
   const handleBookmark = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -42,19 +43,19 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
   };
 
   return (
-    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 shadow-xs transition hover:-translate-y-1 hover:border-teal-400 hover:shadow-lg dark:hover:border-teal-500/50">
-      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-sky-500 to-indigo-500 opacity-0 transition group-hover:opacity-100" />
+    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 shadow-xs transition duration-300 hover:-translate-y-1.5 hover:border-indigo-400 hover:shadow-xl hover:shadow-indigo-500/10 dark:hover:border-indigo-500/50">
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 opacity-0 transition duration-300 group-hover:opacity-100" />
       <div className="flex items-start gap-4">
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500/20 via-sky-500/20 to-indigo-500/20 ring-2 ring-teal-500/20">
-          {doctor.avatar ? (
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500/20 via-violet-500/20 to-sky-500/20 ring-2 ring-indigo-500/25">
+          {avatarSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={doctor.avatar}
+              src={avatarSrc}
               alt={doctor.name}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-lg font-bold text-teal-700 dark:text-teal-300">
+            <div className="flex h-full w-full items-center justify-center text-lg font-bold text-indigo-700 dark:text-indigo-300">
               {getInitials(doctor.name)}
             </div>
           )}
@@ -74,7 +75,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
                   />
                 )}
               </div>
-              <p className="truncate text-xs font-semibold text-teal-600 dark:text-teal-400">
+              <p className="truncate text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                 {doctor.specialty || doctor.department}
               </p>
             </div>
@@ -88,8 +89,8 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
               className={cn(
                 "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition",
                 isSaved
-                  ? "border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-300"
-                  : "border-slate-200 text-slate-400 hover:border-teal-300 hover:text-teal-600 dark:border-slate-700 dark:hover:border-teal-500/40"
+                  ? "border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  : "border-slate-200 text-slate-400 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:hover:border-indigo-500/40"
               )}
             >
               <Bookmark className={cn("h-4 w-4", isSaved && "fill-current")} />

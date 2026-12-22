@@ -6,31 +6,31 @@
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-200: #99f6e4;
-  --color-brand-300: #5eead4;
-  --color-brand-400: #2dd4bf;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-brand-900: #134e4a;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
 }
 
 :root {
-  --bg-page: #f8fafc;
+  --bg-page: #f6f7fb;
   --bg-surface: #ffffff;
-  --bg-muted: #f1f5f9;
+  --bg-muted: #eef2ff;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --border-subtle: #e2e8f0;
 }
 
 .dark {
-  --bg-page: #0b1120;
-  --bg-surface: #0f172a;
-  --bg-muted: #1e293b;
+  --bg-page: #070b18;
+  --bg-surface: #0f1629;
+  --bg-muted: #172038;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --border-subtle: #1e293b;
@@ -52,32 +52,78 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 102, 241, 0.14);
+}
+
+.dark .glass-card {
+  background: rgba(15, 22, 41, 0.78);
+  border: 1px solid rgba(129, 140, 248, 0.18);
+}
+
 .bg-grid-medical {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.14), transparent 36%),
-    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 38%),
-    radial-gradient(circle at 70% 85%, rgba(99, 102, 241, 0.12), transparent 36%),
-    linear-gradient(to right, rgba(13, 148, 136, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
-  background-size: auto, auto, auto, 36px 36px, 36px 36px;
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.16), transparent 38%),
+    radial-gradient(circle at 86% 14%, rgba(168, 85, 247, 0.14), transparent 36%),
+    radial-gradient(circle at 68% 88%, rgba(14, 165, 233, 0.14), transparent 38%),
+    linear-gradient(to right, rgba(79, 70, 229, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, auto, 40px 40px, 40px 40px;
 }
 
 .dark .bg-grid-medical {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.16), transparent 36%),
-    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 38%),
-    radial-gradient(circle at 70% 85%, rgba(129, 140, 248, 0.14), transparent 36%),
-    linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 38%),
+    radial-gradient(circle at 86% 14%, rgba(192, 132, 252, 0.18), transparent 36%),
+    radial-gradient(circle at 68% 88%, rgba(56, 189, 248, 0.16), transparent 38%),
+    linear-gradient(to right, rgba(129, 140, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.06) 1px, transparent 1px);
 }
 
 .btn-gradient {
-  background-image: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #4f46e5 100%);
-  background-size: 160% 160%;
-  transition: background-position 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0284c7 100%);
+  background-size: 180% 180%;
+  transition: background-position 0.3s ease, transform 0.15s ease, box-shadow 0.25s ease;
 }
 
 .btn-gradient:hover {
   background-position: right center;
-  box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.45);
+  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes shimmer-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 200% auto;
+  animation: shimmer-gradient 6s ease infinite;
 }

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, RefreshCw, ServerCrash } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import type { Doctor, PaginatedResponse } from "@/types";
@@ -41,7 +42,7 @@ export function FeaturedDoctorsSection() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             Top-Rated & Verified
           </p>
           <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -55,7 +56,7 @@ export function FeaturedDoctorsSection() {
 
         <Link
           href="/doctors"
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-600 transition hover:text-teal-700 dark:text-teal-400"
+          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400"
         >
           Browse all specialists
           <ArrowRight className="h-4 w-4" />
@@ -118,8 +119,16 @@ export function FeaturedDoctorsSection() {
 
       {!loading && !error && doctors.length > 0 && (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {doctors.map((doctor) => (
-            <DoctorCard key={doctor._id} doctor={doctor} />
+          {doctors.map((doctor, index) => (
+            <motion.div
+              key={doctor._id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: index * 0.06 }}
+            >
+              <DoctorCard doctor={doctor} />
+            </motion.div>
           ))}
         </div>
       )}

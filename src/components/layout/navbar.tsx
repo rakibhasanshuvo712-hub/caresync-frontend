@@ -81,7 +81,7 @@ export function Navbar() {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition",
                   active
-                    ? "bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300"
+                    ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white",
                   item.highlight &&
                     !active &&
@@ -108,7 +108,7 @@ export function Navbar() {
               </Link>
               <Link
                 href="/register"
-                className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition hover:bg-teal-700"
+                className="btn-gradient rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20"
               >
                 Register
               </Link>

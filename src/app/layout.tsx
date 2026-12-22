@@ -6,6 +6,7 @@ import "./globals.css";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -40,6 +41,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
         <AppProviders>
+          <ScrollProgress />
           <div className="bg-gradient-to-r from-teal-800 via-cyan-800 to-sky-800 px-4 py-1.5 text-center text-[11px] font-medium text-teal-50">
             <span>24/7 Verified Doctor Consultations • Same-Day Video &amp; Clinic Slots</span>
             <span className="mx-2 hidden opacity-50 sm:inline">|</span>

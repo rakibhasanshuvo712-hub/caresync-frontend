@@ -121,6 +121,27 @@ export function HeroSection() {
                 Same-day telehealth available
               </span>
             </div>
+
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                { label: "BMDC Verified", value: "100%" },
+                { label: "Avg. Wait Time", value: "< 10m" },
+                { label: "PDF Prescriptions", value: "Instant" },
+                { label: "Payment Security", value: "SSL 256" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-teal-100 bg-teal-50/50 px-3 py-2.5 dark:border-teal-500/15 dark:bg-teal-500/10"
+                >
+                  <p className="text-sm font-extrabold text-teal-700 dark:text-teal-300">
+                    {stat.value}
+                  </p>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div

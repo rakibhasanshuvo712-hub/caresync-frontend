@@ -52,6 +52,10 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
             <img
               src={avatarSrc}
               alt={doctor.name}
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
             />
           ) : (

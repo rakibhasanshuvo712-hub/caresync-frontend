@@ -97,8 +97,8 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
               className={cn(
                 "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition",
                 isSaved
-                  ? "border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300"
-                  : "border-slate-200 text-slate-400 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:hover:border-indigo-500/40"
+                  ? "border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-300"
+                  : "border-slate-200 text-slate-400 hover:border-teal-300 hover:text-teal-600 dark:border-slate-700 dark:hover:border-teal-500/40"
               )}
             >
               <Bookmark className={cn("h-4 w-4", isSaved && "fill-current")} />
@@ -154,7 +154,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
           href={`/doctors/${doctor._id}`}
           className="btn-gradient rounded-xl px-4 py-2 text-xs font-semibold text-white"
         >
-          View & Book
+          Book Consultation
         </Link>
       </div>
     </article>

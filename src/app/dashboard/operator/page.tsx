@@ -512,7 +512,7 @@ function OperatorDashboardInner() {
               <select
                 value={appDepartment}
                 onChange={(e) => setAppDepartment(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {DEPARTMENTS.map((d) => (
                   <option key={d.slug} value={d.name}>
@@ -532,7 +532,7 @@ function OperatorDashboardInner() {
                 value={appSpecialty}
                 onChange={(e) => setAppSpecialty(e.target.value)}
                 placeholder="e.g. Interventional Cardiologist"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
@@ -546,7 +546,7 @@ function OperatorDashboardInner() {
                 value={appRegNo}
                 onChange={(e) => setAppRegNo(e.target.value)}
                 placeholder="e.g. BMDC-A-65432"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
@@ -560,7 +560,7 @@ function OperatorDashboardInner() {
                 value={appQualifications}
                 onChange={(e) => setAppQualifications(e.target.value)}
                 placeholder="e.g. MBBS, FCPS (Medicine), MD"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
@@ -574,7 +574,7 @@ function OperatorDashboardInner() {
                 value={appClinicName}
                 onChange={(e) => setAppClinicName(e.target.value)}
                 placeholder="e.g. Square Heart Institute"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
@@ -589,7 +589,7 @@ function OperatorDashboardInner() {
                 value={appLocation}
                 onChange={(e) => setAppLocation(e.target.value)}
                 placeholder="Dhaka"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <datalist id="caresync-cities">
                 {POPULAR_CITIES.map((c) => (
@@ -609,7 +609,7 @@ function OperatorDashboardInner() {
                 required
                 value={appExpYears}
                 onChange={(e) => setAppExpYears(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
@@ -623,7 +623,7 @@ function OperatorDashboardInner() {
                 required
                 value={appFee}
                 onChange={(e) => setAppFee(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
           </div>
@@ -660,7 +660,7 @@ function OperatorDashboardInner() {
               value={appLicenseUrl}
               onChange={(e) => setAppLicenseUrl(e.target.value)}
               placeholder="https://i.ibb.co/..."
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -673,7 +673,7 @@ function OperatorDashboardInner() {
               value={appBio}
               onChange={(e) => setAppBio(e.target.value)}
               placeholder="Briefly describe your clinical focus and patient care experience..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -739,7 +739,7 @@ function OperatorDashboardInner() {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
 
@@ -753,7 +753,7 @@ function OperatorDashboardInner() {
                       required
                       value={startTime}
                       onChange={(e) => setStartTime(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                   <div>
@@ -763,7 +763,7 @@ function OperatorDashboardInner() {
                       required
                       value={endTime}
                       onChange={(e) => setEndTime(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                 </div>
@@ -779,7 +779,7 @@ function OperatorDashboardInner() {
                       required
                       value={consultationFee}
                       onChange={(e) => setConsultationFee(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                   <div>
@@ -791,7 +791,7 @@ function OperatorDashboardInner() {
                       onChange={(e) =>
                         setMode(e.target.value as ConsultationMode)
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     >
                       <option value="Online">Online</option>
                       <option value="In-Person">In-Person</option>
@@ -1027,28 +1027,28 @@ function OperatorDashboardInner() {
                 placeholder="Medicine name"
                 value={medicine}
                 onChange={(e) => setMedicine(e.target.value)}
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <input
                 type="text"
                 placeholder="Dosage (e.g. 500mg)"
                 value={dosage}
                 onChange={(e) => setDosage(e.target.value)}
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <input
                 type="text"
                 placeholder="Frequency (e.g. Twice daily)"
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value)}
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <input
                 type="text"
                 placeholder="Duration (e.g. 7 days)"
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
             <textarea
@@ -1056,7 +1056,7 @@ function OperatorDashboardInner() {
               placeholder="Consultation notes and follow-up instructions..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             <div className="flex justify-end gap-2">
               <button

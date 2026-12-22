@@ -18,7 +18,7 @@ export function FeaturedDoctorsSection() {
     setError(null);
     try {
       const data = await apiRequest<PaginatedResponse<Doctor> | Doctor[]>(
-        "/doctors?verifiedOnly=true&sort=rating_desc&limit=6",
+        "/doctors?verifiedOnly=true&sort=rating_desc&limit=12",
         { auth: false }
       );
       const list = Array.isArray(data) ? data : data?.items || [];

@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import {
   BadgeCheck,
+  Ban,
   BarChart3,
   CheckCircle2,
   ExternalLink,
@@ -25,6 +26,8 @@ import {
 import { toast } from "sonner";
 import { RouteGuard } from "@/components/ui/route-guard";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { ConfirmModal } from "@/components/ui/confirm-modal";
+import { useAuth } from "@/components/providers/auth-provider";
 import { apiRequest } from "@/lib/api";
 import type {
   AdminOverviewAnalytics,
@@ -39,6 +42,7 @@ import { cn, formatCurrency, formatDate } from "@/lib/utils";
 type Tab = "analytics" | "doctors" | "users" | "transactions";
 
 function AdminDashboardInner() {
+  const { user: currentAdmin } = useAuth();
   const [tab, setTab] = React.useState<Tab>("analytics");
   const [overview, setOverview] = React.useState<AdminOverviewAnalytics | null>(
     null
@@ -47,6 +51,8 @@ function AdminDashboardInner() {
   const [users, setUsers] = React.useState<User[]>([]);
   const [transactions, setTransactions] = React.useState<PaymentTransaction[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const [banTarget, setBanTarget] = React.useState<User | null>(null);
+  const [updatingBan, setUpdatingBan] = React.useState(false);
 
   const loadData = React.useCallback(async () => {
     setLoading(true);
@@ -121,6 +127,35 @@ function AdminDashboardInner() {
     }
   };
 
+  const confirmToggleUserBan = async () => {
+    if (!banTarget) return;
+    const nextIsActive = banTarget.isActive === false;
+    setUpdatingBan(true);
+    try {
+      const res = await apiRequest<{ message?: string }>(
+        `/admin/users/${banTarget._id}/status`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({ isActive: nextIsActive }),
+        }
+      );
+      toast.success(
+        res.message ||
+          (nextIsActive
+            ? `${banTarget.name} has been unbanned.`
+            : `${banTarget.name} has been banned.`)
+      );
+      setBanTarget(null);
+      loadData();
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Could not update user status."
+      );
+    } finally {
+      setUpdatingBan(false);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -152,7 +187,7 @@ function AdminDashboardInner() {
           [
             { id: "analytics", label: "Global Analytics", icon: BarChart3 },
             { id: "doctors", label: "Doctor Verification", icon: ShieldCheck },
-            { id: "users", label: "User Roles", icon: Users },
+            { id: "users", label: "Users & Access", icon: Users },
             { id: "transactions", label: "Transaction Audit", icon: Receipt },
           ] as const
         ).map((item) => {
@@ -371,48 +406,96 @@ function AdminDashboardInner() {
 
       {!loading && tab === "users" && (
         <div className="surface-card mt-6 overflow-x-auto rounded-2xl">
-          <table className="w-full min-w-[600px] text-left text-sm">
+          <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900">
               <tr>
                 <th className="px-5 py-3">Name</th>
                 <th className="px-5 py-3">Email</th>
                 <th className="px-5 py-3">Role</th>
+                <th className="px-5 py-3">Status</th>
                 <th className="px-5 py-3">Joined</th>
+                <th className="px-5 py-3 text-right">Access</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {users.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={4}
+                    colSpan={6}
                     className="px-5 py-10 text-center text-sm text-slate-500"
                   >
                     No users retrieved yet.
                   </td>
                 </tr>
               ) : (
-                users.map((u) => (
-                  <tr key={u._id}>
-                    <td className="px-5 py-3 font-semibold">{u.name}</td>
-                    <td className="px-5 py-3 text-xs text-slate-500">{u.email}</td>
-                    <td className="px-5 py-3">
-                      <select
-                        value={u.role}
-                        onChange={(e) =>
-                          updateUserRole(u._id, e.target.value as UserRole)
-                        }
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800"
-                      >
-                        <option value="user">Patient (user)</option>
-                        <option value="operator">Specialist (operator)</option>
-                        <option value="admin">Admin (admin)</option>
-                      </select>
-                    </td>
-                    <td className="px-5 py-3 text-xs text-slate-500">
-                      {formatDate(u.createdAt)}
-                    </td>
-                  </tr>
-                ))
+                users.map((u) => {
+                  const isBanned = u.isActive === false;
+                  const isSelf = currentAdmin?._id === u._id;
+                  return (
+                    <tr
+                      key={u._id}
+                      className={isBanned ? "bg-rose-50/40 dark:bg-rose-950/15" : ""}
+                    >
+                      <td className="px-5 py-3 font-semibold">{u.name}</td>
+                      <td className="px-5 py-3 text-xs text-slate-500">
+                        {u.email}
+                      </td>
+                      <td className="px-5 py-3">
+                        <select
+                          value={u.role}
+                          disabled={isSelf}
+                          onChange={(e) =>
+                            updateUserRole(u._id, e.target.value as UserRole)
+                          }
+                          className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800"
+                        >
+                          <option value="user">Patient (user)</option>
+                          <option value="operator">Specialist (operator)</option>
+                          <option value="admin">Admin (admin)</option>
+                        </select>
+                      </td>
+                      <td className="px-5 py-3">
+                        {isBanned ? (
+                          <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300">
+                            Banned
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                            Active
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-5 py-3 text-xs text-slate-500">
+                        {formatDate(u.createdAt)}
+                      </td>
+                      <td className="px-5 py-3 text-right">
+                        {isSelf ? (
+                          <span className="text-xs font-medium text-slate-400">
+                            You
+                          </span>
+                        ) : isBanned ? (
+                          <button
+                            type="button"
+                            onClick={() => setBanTarget(u)}
+                            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                          >
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            Unban
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setBanTarget(u)}
+                            className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white"
+                          >
+                            <Ban className="h-3.5 w-3.5" />
+                            Ban User
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
@@ -468,6 +551,24 @@ function AdminDashboardInner() {
           </table>
         </div>
       )}
+      <ConfirmModal
+        open={Boolean(banTarget)}
+        title={
+          banTarget?.isActive === false
+            ? `Unban ${banTarget?.name}?`
+            : `Ban ${banTarget?.name}?`
+        }
+        description={
+          banTarget?.isActive === false
+            ? "This restores login access for this user account."
+            : "This immediately blocks login access (email/password and Google Sign-In) for this user. If they are a doctor, their public listing will also be suspended."
+        }
+        confirmLabel={banTarget?.isActive === false ? "Unban User" : "Ban User"}
+        variant={banTarget?.isActive === false ? "default" : "danger"}
+        loading={updatingBan}
+        onConfirm={confirmToggleUserBan}
+        onCancel={() => setBanTarget(null)}
+      />
     </div>
   );
 }

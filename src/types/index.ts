@@ -26,6 +26,7 @@ export interface User {
   registrationNumber?: string;
   location?: string;
   isVerified?: boolean;
+  isActive?: boolean;
   verificationStatus?: VerificationStatus;
   savedDoctors?: string[];
   createdAt?: string;

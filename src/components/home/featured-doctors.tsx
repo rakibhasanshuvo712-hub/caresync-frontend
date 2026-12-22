@@ -56,11 +56,30 @@ export function FeaturedDoctorsSection() {
 
         <Link
           href="/doctors"
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400"
+          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-600 transition hover:text-teal-700 dark:text-teal-400"
         >
           Browse all specialists
           <ArrowRight className="h-4 w-4" />
         </Link>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {[
+          "Cardiology",
+          "General Medicine",
+          "Pediatrics",
+          "Neurology",
+          "Orthopedics",
+          "Dermatology",
+        ].map((dept) => (
+          <Link
+            key={dept}
+            href={`/doctors?department=${encodeURIComponent(dept)}`}
+            className="rounded-full border border-teal-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-500 hover:bg-teal-50 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-500/60 dark:hover:text-teal-300"
+          >
+            {dept}
+          </Link>
+        ))}
       </div>
 
       {loading && (

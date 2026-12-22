@@ -6,34 +6,34 @@
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
 }
 
 :root {
-  --bg-page: #f6f7fb;
+  --bg-page: #f5f9fa;
   --bg-surface: #ffffff;
-  --bg-muted: #eef2ff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-subtle: #e2e8f0;
+  --bg-muted: #ecf5f6;
+  --text-primary: #0b1f2a;
+  --text-secondary: #425a66;
+  --border-subtle: #dbe8eb;
 }
 
 .dark {
-  --bg-page: #070b18;
-  --bg-surface: #0f1629;
-  --bg-muted: #172038;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: #1e293b;
+  --bg-page: #06131a;
+  --bg-surface: #0b1e27;
+  --bg-muted: #122c38;
+  --text-primary: #f1f8fa;
+  --text-secondary: #92adb8;
+  --border-subtle: #183642;
 }
 
 html {
@@ -53,44 +53,44 @@ body {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(13, 148, 136, 0.16);
 }
 
 .dark .glass-card {
-  background: rgba(15, 22, 41, 0.78);
-  border: 1px solid rgba(129, 140, 248, 0.18);
+  background: rgba(11, 30, 39, 0.86);
+  border: 1px solid rgba(45, 212, 191, 0.2);
 }
 
 .bg-grid-medical {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.16), transparent 38%),
-    radial-gradient(circle at 86% 14%, rgba(168, 85, 247, 0.14), transparent 36%),
-    radial-gradient(circle at 68% 88%, rgba(14, 165, 233, 0.14), transparent 38%),
-    linear-gradient(to right, rgba(79, 70, 229, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(79, 70, 229, 0.05) 1px, transparent 1px);
-  background-size: auto, auto, auto, 40px 40px, 40px 40px;
+    radial-gradient(circle at 10% 15%, rgba(13, 148, 136, 0.13), transparent 40%),
+    radial-gradient(circle at 90% 12%, rgba(2, 132, 199, 0.13), transparent 38%),
+    radial-gradient(circle at 60% 88%, rgba(16, 185, 129, 0.1), transparent 36%),
+    linear-gradient(to right, rgba(13, 148, 136, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 42px 42px, 42px 42px;
 }
 
 .dark .bg-grid-medical {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 38%),
-    radial-gradient(circle at 86% 14%, rgba(192, 132, 252, 0.18), transparent 36%),
-    radial-gradient(circle at 68% 88%, rgba(56, 189, 248, 0.16), transparent 38%),
-    linear-gradient(to right, rgba(129, 140, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(129, 140, 248, 0.06) 1px, transparent 1px);
+    radial-gradient(circle at 10% 15%, rgba(20, 184, 166, 0.16), transparent 40%),
+    radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.16), transparent 38%),
+    radial-gradient(circle at 60% 88%, rgba(16, 185, 129, 0.12), transparent 36%),
+    linear-gradient(to right, rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
 }
 
 .btn-gradient {
-  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0284c7 100%);
-  background-size: 180% 180%;
+  background-image: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  background-size: 160% 160%;
   transition: background-position 0.3s ease, transform 0.15s ease, box-shadow 0.25s ease;
 }
 
 .btn-gradient:hover {
   background-position: right center;
-  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.5);
+  box-shadow: 0 10px 24px -6px rgba(13, 148, 136, 0.45);
   transform: translateY(-1px);
 }
 
@@ -103,7 +103,7 @@ body {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 

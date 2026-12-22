@@ -30,7 +30,8 @@ function LinkedInBrandIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+    <footer className="relative border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <span className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 opacity-70" />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
@@ -59,11 +60,11 @@ export function Footer() {
                 <LinkedInBrandIcon className="h-4 w-4" />
               </a>
               <a
-                href="https://caresync-health.vercel.app"
+                href="https://caresync-frontend-rho.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="CareSync website"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-teal-600 hover:bg-teal-600 hover:text-white dark:border-slate-700 dark:text-slate-300"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-indigo-600 hover:bg-indigo-600 hover:text-white dark:border-slate-700 dark:text-slate-300"
               >
                 <Globe className="h-4 w-4" />
               </a>
@@ -137,11 +138,11 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-teal-600" />
+                <Phone className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span>+880 1700-884422</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-teal-600" />
+                <Mail className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span>support@caresync.health</span>
               </li>
               <li className="rounded-xl border border-rose-200 bg-rose-50/70 p-3 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
@@ -154,7 +155,7 @@ export function Footer() {
 
         <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
           <div className="flex items-start gap-2.5">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
             <p>
               <strong>Health Disclaimer:</strong> CareSync facilitates appointment scheduling
               with independent verified specialists and provides AI-assisted triage guidance

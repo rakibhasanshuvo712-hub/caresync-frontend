@@ -76,13 +76,13 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-5xl items-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="surface-card grid w-full overflow-hidden rounded-3xl shadow-xl md:grid-cols-12">
-        <div className="hidden flex-col justify-between bg-gradient-to-br from-teal-700 to-sky-800 p-8 text-white md:col-span-5 md:flex">
+        <div className="hidden flex-col justify-between bg-gradient-to-br from-indigo-700 via-violet-700 to-sky-700 p-8 text-white md:col-span-5 md:flex">
           <Logo href="/" className="[&_span]:text-white" />
           <div>
             <h2 className="text-2xl font-extrabold leading-tight">
               Join thousands of patients & verified specialists.
             </h2>
-            <ul className="mt-5 space-y-3 text-sm text-teal-50">
+            <ul className="mt-5 space-y-3 text-sm text-indigo-50">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
                 Guaranteed collision-free slot booking
@@ -97,7 +97,7 @@ export default function RegisterPage() {
               </li>
             </ul>
           </div>
-          <p className="text-xs text-teal-100/80">
+          <p className="text-xs text-indigo-100/85">
             Specialists registering as Operators undergo admin license verification
             before public listing.
           </p>
@@ -118,7 +118,7 @@ export default function RegisterPage() {
                 onClick={() => setRole("user")}
                 className={
                   role === "user"
-                    ? "flex items-center justify-center gap-2 rounded-xl border-2 border-teal-600 bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-800 dark:bg-teal-500/15 dark:text-teal-300"
+                    ? "flex items-center justify-center gap-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 px-3 py-2.5 text-sm font-semibold text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300"
                     : "flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 }
               >
@@ -130,7 +130,7 @@ export default function RegisterPage() {
                 onClick={() => setRole("operator")}
                 className={
                   role === "operator"
-                    ? "flex items-center justify-center gap-2 rounded-xl border-2 border-teal-600 bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-800 dark:bg-teal-500/15 dark:text-teal-300"
+                    ? "flex items-center justify-center gap-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 px-3 py-2.5 text-sm font-semibold text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300"
                     : "flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 }
               >
@@ -232,7 +232,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="h-11 w-full rounded-xl bg-teal-600 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+              className="btn-gradient h-11 w-full rounded-xl text-sm font-semibold text-white disabled:opacity-60"
             >
               {submitting ? "Creating account..." : "Create Account"}
             </button>
@@ -250,7 +250,7 @@ export default function RegisterPage() {
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-teal-600 hover:underline dark:text-teal-400"
+              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
             >
               Log in here
             </Link>

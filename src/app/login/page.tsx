@@ -43,18 +43,18 @@ export default function LoginPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-5xl items-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="surface-card grid w-full overflow-hidden rounded-3xl shadow-xl md:grid-cols-12">
-        <div className="hidden flex-col justify-between bg-gradient-to-br from-teal-700 to-sky-800 p-8 text-white md:col-span-5 md:flex">
+        <div className="hidden flex-col justify-between bg-gradient-to-br from-indigo-700 via-violet-700 to-sky-700 p-8 text-white md:col-span-5 md:flex">
           <Logo href="/" className="[&_span]:text-white" />
           <div>
             <h2 className="text-2xl font-extrabold leading-tight">
               Your complete care timeline in one secure portal.
             </h2>
-            <p className="mt-3 text-sm text-teal-100">
+            <p className="mt-3 text-sm text-indigo-100">
               Manage appointments, access digital prescriptions, review payment
               receipts, or run your clinic schedule seamlessly.
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-2xl bg-white/10 p-3 text-xs text-teal-50">
+          <div className="flex items-center gap-2 rounded-2xl bg-white/10 p-3 text-xs text-indigo-50 backdrop-blur-sm">
             <ShieldCheck className="h-4 w-4 shrink-0" />
             Protected with JWT role-based authentication & encrypted sessions.
           </div>
@@ -120,7 +120,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="h-11 w-full rounded-xl bg-teal-600 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+              className="btn-gradient h-11 w-full rounded-xl text-sm font-semibold text-white disabled:opacity-60"
             >
               {submitting ? "Signing in..." : "Sign In"}
             </button>
@@ -138,7 +138,7 @@ export default function LoginPage() {
             New to CareSync?{" "}
             <Link
               href="/register"
-              className="font-semibold text-teal-600 hover:underline dark:text-teal-400"
+              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
             >
               Create an account
             </Link>

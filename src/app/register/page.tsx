@@ -74,7 +74,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-5xl items-center px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-5xl items-center px-3 py-8 sm:px-6 sm:py-12 lg:px-8">
       <div className="surface-card grid w-full overflow-hidden rounded-3xl shadow-xl md:grid-cols-12">
         <div className="hidden flex-col justify-between bg-gradient-to-br from-teal-700 via-cyan-700 to-sky-700 p-8 text-white md:col-span-5 md:flex">
           <Logo href="/" className="[&_span]:text-white" />
@@ -103,7 +103,7 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <div className="p-8 md:col-span-7 md:p-10">
+        <div className="p-5 sm:p-8 md:col-span-7 md:p-10">
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
             Create your CareSync account
           </h1>
@@ -112,7 +112,7 @@ export default function RegisterPage() {
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setRole("user")}

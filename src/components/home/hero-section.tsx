@@ -34,20 +34,20 @@ export function HeroSection() {
       <div className="pointer-events-none absolute -bottom-24 left-0 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/15" />
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-500/10" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+        <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
+            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-[11px] font-semibold text-teal-800 sm:gap-2 sm:px-3.5 sm:text-xs dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
               BMDC-Verified Doctors • Secure SSLCommerz Checkout
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] dark:text-white">
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:mt-5 sm:text-5xl lg:text-[3.4rem] dark:text-white">
               Consult Trusted Doctors,{" "}
               <span className="animate-gradient-text bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 bg-clip-text text-transparent dark:from-teal-300 dark:via-cyan-300 dark:to-sky-400">
                 Online or In-Clinic.
@@ -164,18 +164,18 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <div className="flex items-center gap-4">
+                <div className="p-4 sm:p-6">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/doctors/dr-farhana.jpg"
                       alt="Dr. Farhana Rahman"
                       width={72}
                       height={72}
-                      className="h-18 w-18 rounded-2xl object-cover object-top ring-2 ring-teal-500/30"
+                      className="h-14 w-14 shrink-0 rounded-2xl object-cover object-top ring-2 ring-teal-500/30 sm:h-18 sm:w-18"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-base font-extrabold text-slate-900 dark:text-white">
+                      <p className="truncate text-sm font-extrabold text-slate-900 sm:text-base dark:text-white">
                         Dr. Farhana Rahman
                       </p>
                       <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">

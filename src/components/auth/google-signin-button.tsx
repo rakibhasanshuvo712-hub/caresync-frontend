@@ -108,7 +108,12 @@ export function GoogleSignInButton({
   }, [clientId, configured, loginWithGoogle, router]);
 
   if (configured) {
-    return <div ref={btnRef} className="flex justify-center" />;
+    return (
+      <div
+        ref={btnRef}
+        className="flex w-full max-w-full justify-center overflow-hidden"
+      />
+    );
   }
 
   return (

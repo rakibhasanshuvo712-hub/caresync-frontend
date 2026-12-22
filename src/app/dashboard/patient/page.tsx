@@ -181,7 +181,7 @@ function PatientDashboardInner() {
         </div>
       </div>
 
-      <div className="mt-7 flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+      <div className="mt-7 flex flex-nowrap gap-2 overflow-x-auto border-b border-slate-200 pb-3 sm:flex-wrap dark:border-slate-800">
         {(
           [
             { id: "appointments", label: "My Appointments", icon: CalendarClock },

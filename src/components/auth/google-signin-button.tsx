@@ -38,21 +38,30 @@ export function GoogleSignInButton({
   const { loginWithGoogle } = useAuth();
   const router = useRouter();
   const btnRef = React.useRef<HTMLDivElement>(null);
+  const roleRef = React.useRef(role);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   const configured = Boolean(
     clientId && clientId !== "your_google_oauth_client_id_here"
   );
 
   React.useEffect(() => {
+    roleRef.current = role;
+  }, [role]);
+
+  React.useEffect(() => {
     if (!configured || !btnRef.current) return;
 
     const mountButton = () => {
       if (!window.google?.accounts?.id || !btnRef.current) return;
+      const containerWidth = btnRef.current.parentElement?.clientWidth || 320;
+      const buttonWidth = Math.max(220, Math.min(360, containerWidth));
+
+      btnRef.current.innerHTML = "";
       window.google.accounts.id.initialize({
         client_id: clientId as string,
         callback: async (res) => {
           try {
-            const user = await loginWithGoogle(res.credential, role);
+            const user = await loginWithGoogle(res.credential, roleRef.current);
             toast.success(`Welcome back, ${user.name}!`);
             router.push(getDashboardPath(user.role));
           } catch (err) {
@@ -66,15 +75,23 @@ export function GoogleSignInButton({
         theme: "outline",
         size: "large",
         shape: "pill",
-        width: 360,
+        width: buttonWidth,
         text: "continue_with",
       });
     };
 
-    const existing = document.getElementById("google-gsi-client");
+    const existing = document.getElementById(
+      "google-gsi-client"
+    ) as HTMLScriptElement | null;
     if (existing) {
-      mountButton();
-      return;
+      if (window.google?.accounts?.id) {
+        mountButton();
+        return;
+      }
+      existing.addEventListener("load", mountButton);
+      return () => {
+        existing.removeEventListener("load", mountButton);
+      };
     }
 
     const script = document.createElement("script");
@@ -82,9 +99,13 @@ export function GoogleSignInButton({
     script.src = "https://accounts.google.com/gsi/client";
     script.async = true;
     script.defer = true;
-    script.onload = mountButton;
+    script.addEventListener("load", mountButton);
     document.body.appendChild(script);
-  }, [clientId, configured, loginWithGoogle, role, router]);
+
+    return () => {
+      script.removeEventListener("load", mountButton);
+    };
+  }, [clientId, configured, loginWithGoogle, router]);
 
   if (configured) {
     return <div ref={btnRef} className="flex justify-center" />;

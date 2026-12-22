@@ -62,17 +62,17 @@ export function HeroSection() {
 
             <form
               onSubmit={handleSearch}
-              className="surface-card mt-8 grid gap-3 rounded-2xl p-3 shadow-lg shadow-slate-900/5 sm:grid-cols-12"
+              className="surface-card mt-8 grid gap-3 rounded-2xl border-teal-200/70 p-3 shadow-xl shadow-teal-900/5 sm:grid-cols-12 dark:border-teal-500/20"
             >
               <div className="relative sm:col-span-5">
-                <Stethoscope className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-600" />
+                <Stethoscope className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-teal-600" />
                 <select
                   value={specialty}
                   onChange={(e) => setSpecialty(e.target.value)}
                   aria-label="Select specialty"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
-                  <option value="">All Specialties</option>
+                  <option value="">All Medical Specialties</option>
                   {DEPARTMENTS.map((dept) => (
                     <option key={dept.name} value={dept.name}>
                       {dept.name}
@@ -87,9 +87,9 @@ export function HeroSection() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   aria-label="Select city or mode"
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
-                  <option value="">Any City / Online</option>
+                  <option value="">Any City / Video</option>
                   {POPULAR_CITIES.map((city) => (
                     <option key={city} value={city}>
                       {city}
@@ -103,7 +103,7 @@ export function HeroSection() {
                 className="btn-gradient inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-sm sm:col-span-3"
               >
                 <Search className="h-4 w-4" />
-                Search
+                Find Doctor
               </button>
             </form>
 

@@ -10,7 +10,7 @@ CareSync is a full-stack, role-based healthcare booking and telehealth managemen
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Admin** | `admin@caresync.com` | `Admin@1234` |
+| **Admin** | `superadmin@caresync.health` | `CareSync#9284!` |
 | **Doctor / Operator** | `farhana.rahman@caresync.com` | `Doctor@1234` |
 | **Patient (`user`)** | `patient@caresync.com` | `Patient@1234` |
 

@@ -147,7 +147,7 @@ export default function DoctorDetailPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center gap-3">
-        <Loader2 className="h-7 w-7 animate-spin text-indigo-600" />
+        <Loader2 className="h-7 w-7 animate-spin text-teal-600" />
         <span className="text-sm text-slate-500">Loading specialist profile...</span>
       </div>
     );
@@ -164,7 +164,7 @@ export default function DoctorDetailPage() {
         </p>
         <Link
           href="/doctors"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Directory
@@ -179,7 +179,7 @@ export default function DoctorDetailPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Link
         href="/doctors"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-teal-600 dark:text-slate-300"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Specialists
@@ -189,7 +189,7 @@ export default function DoctorDetailPage() {
         <div className="space-y-6 lg:col-span-7">
           <div className="surface-card rounded-3xl p-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500/20 to-sky-500/20 ring-2 ring-indigo-500/25">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-teal-500/20 to-sky-500/20 ring-2 ring-teal-500/25">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={resolveDoctorAvatar(doctor)}
@@ -209,7 +209,7 @@ export default function DoctorDetailPage() {
                         <BadgeCheck className="h-5 w-5 text-sky-500" />
                       )}
                     </div>
-                    <p className="mt-0.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                    <p className="mt-0.5 text-sm font-semibold text-teal-600 dark:text-teal-400">
                       {doctor.specialty} • {doctor.department}
                     </p>
                     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -223,8 +223,8 @@ export default function DoctorDetailPage() {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
                       isSaved
-                        ? "border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300"
-                        : "border-slate-200 text-slate-600 hover:border-indigo-300 dark:border-slate-700 dark:text-slate-300"
+                        ? "border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-300"
+                        : "border-slate-200 text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:text-slate-300"
                     )}
                   >
                     <Bookmark className={cn("h-3.5 w-3.5", isSaved && "fill-current")} />
@@ -255,7 +255,7 @@ export default function DoctorDetailPage() {
 
             <div className="mt-6 grid gap-3 border-t border-slate-100 pt-5 text-sm sm:grid-cols-2 dark:border-slate-800">
               <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                <Building2 className="h-4 w-4 text-indigo-600" />
+                <Building2 className="h-4 w-4 text-teal-600" />
                 {doctor.clinicName}
               </div>
               <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
@@ -297,7 +297,7 @@ export default function DoctorDetailPage() {
 
             <div className="mt-5">
               <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <CalendarClock className="h-4 w-4 text-indigo-600" />
+                <CalendarClock className="h-4 w-4 text-teal-600" />
                 Select a Guaranteed Slot
               </h3>
 
@@ -318,8 +318,8 @@ export default function DoctorDetailPage() {
                         className={cn(
                           "rounded-2xl border p-3 text-left transition",
                           active
-                            ? "border-indigo-600 bg-indigo-50 ring-2 ring-indigo-500/20 dark:bg-indigo-500/15"
-                            : "border-slate-200 hover:border-indigo-300 dark:border-slate-700"
+                            ? "border-teal-600 bg-teal-50 ring-2 ring-teal-500/20 dark:bg-teal-500/15"
+                            : "border-slate-200 hover:border-teal-300 dark:border-slate-700"
                         )}
                       >
                         <div className="flex items-center justify-between">
@@ -327,10 +327,10 @@ export default function DoctorDetailPage() {
                             {formatDate(slot.date)}
                           </span>
                           {active && (
-                            <CheckCircle2 className="h-4 w-4 text-indigo-600" />
+                            <CheckCircle2 className="h-4 w-4 text-teal-600" />
                           )}
                         </div>
-                        <p className="mt-0.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                        <p className="mt-0.5 text-xs font-medium text-teal-700 dark:text-teal-300">
                           {formatTime12h(slot.startTime)} – {formatTime12h(slot.endTime)}
                         </p>
                         <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -353,7 +353,7 @@ export default function DoctorDetailPage() {
                   value={symptoms}
                   onChange={(e) => setSymptoms(e.target.value)}
                   placeholder="Briefly describe what you'd like to discuss..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
               <div>
@@ -365,7 +365,7 @@ export default function DoctorDetailPage() {
                   value={medicalHistory}
                   onChange={(e) => setMedicalHistory(e.target.value)}
                   placeholder="Allergies, current medications, chronic conditions..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             </div>
@@ -374,7 +374,7 @@ export default function DoctorDetailPage() {
               type="button"
               disabled={!selectedSlot || booking}
               onClick={handleBookAndPay}
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-600 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <CreditCard className="h-4 w-4" />
               {booking

@@ -3,6 +3,22 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import {
+  BarChart3,
   Bookmark,
   CalendarClock,
   CreditCard,
@@ -22,7 +38,9 @@ import type { Appointment, Doctor, PaymentTransaction } from "@/types";
 import { cn, formatCurrency, formatDate, formatTime12h } from "@/lib/utils";
 import { downloadConsultationInvoice } from "@/lib/pdf";
 
-type Tab = "appointments" | "payments" | "saved";
+type Tab = "appointments" | "payments" | "saved" | "analytics";
+
+const STATUS_CHART_COLORS = ["#0d9488", "#0284c7", "#f59e0b", "#ef4444", "#10b981"];
 
 function PatientDashboardInner() {
   const { user, toggleSavedDoctor } = useAuth();
@@ -126,6 +144,36 @@ function PatientDashboardInner() {
     .filter((a) => a.paymentStatus === "Paid")
     .reduce((sum, a) => sum + (a.fee || 0), 0);
 
+  const statusChartData = React.useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const a of appointments) {
+      counts[a.status] = (counts[a.status] || 0) + 1;
+    }
+    return Object.entries(counts).map(([name, value]) => ({ name, value }));
+  }, [appointments]);
+
+  const modeChartData = React.useMemo(() => {
+    const online = appointments.filter((a) => a.mode === "Online").length;
+    const inPerson = appointments.filter((a) => a.mode === "In-Person").length;
+    return [
+      { mode: "Online Video", count: online },
+      { mode: "In-Person Clinic", count: inPerson },
+    ];
+  }, [appointments]);
+
+  const spendingChartData = React.useMemo(() => {
+    const byMonth: Record<string, number> = {};
+    for (const tx of transactions) {
+      if (tx.status !== "Paid") continue;
+      const d = new Date(tx.paidAt || tx.createdAt || Date.now());
+      const label = Number.isNaN(d.getTime())
+        ? "Other"
+        : d.toLocaleDateString("en-US", { month: "short", year: "2-digit" });
+      byMonth[label] = (byMonth[label] || 0) + (tx.amount || 0);
+    }
+    return Object.entries(byMonth).map(([month, amount]) => ({ month, amount }));
+  }, [transactions]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -187,6 +235,7 @@ function PatientDashboardInner() {
             { id: "appointments", label: "My Appointments", icon: CalendarClock },
             { id: "payments", label: "Payment History", icon: Receipt },
             { id: "saved", label: "Saved Specialists", icon: Bookmark },
+            { id: "analytics", label: "My Analytics", icon: BarChart3 },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -213,6 +262,109 @@ function PatientDashboardInner() {
         <div className="flex items-center justify-center py-16 text-sm text-slate-500">
           <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" />
           Loading your records...
+        </div>
+      )}
+
+      {!loading && tab === "analytics" && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="surface-card rounded-3xl p-6">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              Appointments by Status
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Live breakdown of your consultations
+            </p>
+            <div className="mt-4 h-64 w-full">
+              {statusChartData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={statusChartData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={52}
+                      outerRadius={86}
+                      paddingAngle={4}
+                    >
+                      {statusChartData.map((entry, idx) => (
+                        <Cell
+                          key={entry.name}
+                          fill={STATUS_CHART_COLORS[idx % STATUS_CHART_COLORS.length]}
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                  Book your first consultation to see status analytics.
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="surface-card rounded-3xl p-6">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              Consultation Mode Breakdown
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Online video visits vs in-person clinic visits
+            </p>
+            <div className="mt-4 h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={modeChartData}>
+                  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
+                  <XAxis dataKey="mode" fontSize={12} />
+                  <YAxis allowDecimals={false} fontSize={12} />
+                  <Tooltip />
+                  <Bar dataKey="count" fill="#0d9488" radius={[8, 8, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="surface-card rounded-3xl p-6 lg:col-span-2">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              Healthcare Spending Over Time (৳ BDT)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Confirmed SSLCommerz payments grouped by month
+            </p>
+            <div className="mt-4 h-64 w-full">
+              {spendingChartData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={spendingChartData}>
+                    <defs>
+                      <linearGradient id="patientSpendGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#0284c7" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#0284c7" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
+                    <XAxis dataKey="month" fontSize={12} />
+                    <YAxis fontSize={12} />
+                    <Tooltip />
+                    <Area
+                      type="monotone"
+                      dataKey="amount"
+                      stroke="#0284c7"
+                      strokeWidth={2.5}
+                      fillOpacity={1}
+                      fill="url(#patientSpendGrad)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                  No paid transactions yet.
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
 

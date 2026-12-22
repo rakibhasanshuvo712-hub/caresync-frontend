@@ -5,6 +5,10 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -293,6 +297,140 @@ function AdminDashboardInner() {
                 ) : (
                   <div className="flex h-full items-center justify-center text-sm text-slate-500">
                     No specialty distribution data yet.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="surface-card rounded-3xl p-6">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                Users by Role Distribution
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Patients vs Doctors / Operators vs Admins
+              </p>
+              <div className="mt-4 h-64 w-full">
+                {users.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          {
+                            name: "Patients",
+                            value: users.filter((u) => u.role === "user").length,
+                          },
+                          {
+                            name: "Doctors",
+                            value: users.filter((u) => u.role === "operator").length,
+                          },
+                          {
+                            name: "Admins",
+                            value: users.filter((u) => u.role === "admin").length,
+                          },
+                        ].filter((d) => d.value > 0)}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={52}
+                        outerRadius={86}
+                        paddingAngle={4}
+                      >
+                        <Cell fill="#0d9488" />
+                        <Cell fill="#0284c7" />
+                        <Cell fill="#f59e0b" />
+                      </Pie>
+                      <Tooltip />
+                      <Legend />
+                    </PieChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                    No user role data yet.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="surface-card rounded-3xl p-6">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                Account Status (Active vs Banned)
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Live platform access status overview
+              </p>
+              <div className="mt-4 h-64 w-full">
+                {users.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          {
+                            name: "Active",
+                            value: users.filter((u) => u.isActive !== false).length,
+                          },
+                          {
+                            name: "Banned",
+                            value: users.filter((u) => u.isActive === false).length,
+                          },
+                        ].filter((d) => d.value > 0)}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={52}
+                        outerRadius={86}
+                        paddingAngle={4}
+                      >
+                        <Cell fill="#10b981" />
+                        <Cell fill="#ef4444" />
+                      </Pie>
+                      <Tooltip />
+                      <Legend />
+                    </PieChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                    No user status data yet.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="surface-card rounded-3xl p-6 lg:col-span-2">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                Transaction Status Breakdown
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                SSLCommerz payments grouped by status
+              </p>
+              <div className="mt-4 h-64 w-full">
+                {transactions.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={["Paid", "Unpaid", "Failed", "Cancelled"].map(
+                        (st) => ({
+                          status: st,
+                          count: transactions.filter((t) => t.status === st)
+                            .length,
+                        })
+                      )}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
+                      <XAxis dataKey="status" fontSize={12} />
+                      <YAxis allowDecimals={false} fontSize={12} />
+                      <Tooltip />
+                      <Bar dataKey="count" radius={[8, 8, 0, 0]}>
+                        <Cell fill="#10b981" />
+                        <Cell fill="#f59e0b" />
+                        <Cell fill="#ef4444" />
+                        <Cell fill="#64748b" />
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                    No transactions recorded yet.
                   </div>
                 )}
               </div>

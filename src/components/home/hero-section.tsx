@@ -130,53 +130,81 @@ export function HeroSection() {
             className="lg:col-span-5"
           >
             <div className="animate-float-slow relative mx-auto max-w-md space-y-4">
-              <div className="glass-card rounded-3xl p-6 shadow-2xl shadow-indigo-500/10">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                      Live Care Preview
-                    </p>
-                    <h2 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                      Smart Triage & Booking
-                    </h2>
-                  </div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-500 text-white shadow-lg shadow-indigo-500/30">
-                    <Bot className="h-5 w-5" />
-                  </span>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  <div className="rounded-2xl bg-slate-100 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                    “I’ve had mild chest tightness and fatigue after climbing stairs for 3 days.”
-                  </div>
-                  <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-3.5 text-xs leading-relaxed text-slate-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-100">
-                    <p className="font-bold text-indigo-800 dark:text-indigo-300">
-                      Recommended: Cardiology Consultation
-                    </p>
-                    <p className="mt-1">
-                      If symptoms worsen or occur at rest, seek urgent emergency care immediately. Otherwise, schedule a prompt evaluation with a verified Cardiologist.
-                    </p>
+              <div className="glass-card overflow-hidden rounded-3xl shadow-2xl shadow-teal-900/10">
+                <div className="bg-gradient-to-r from-teal-600 to-sky-600 px-5 py-3 text-white">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                      Available for Video Consultation Today
+                    </span>
+                    <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">
+                      LIVE
+                    </span>
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">240+</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Doctors</p>
+                <div className="p-6">
+                  <div className="flex items-center gap-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/doctors/dr-farhana.jpg"
+                      alt="Dr. Farhana Rahman"
+                      width={72}
+                      height={72}
+                      className="h-18 w-18 rounded-2xl object-cover object-top ring-2 ring-teal-500/30"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-base font-extrabold text-slate-900 dark:text-white">
+                        Dr. Farhana Rahman
+                      </p>
+                      <p className="text-xs font-semibold text-teal-600 dark:text-teal-400">
+                        Senior Cardiologist • MBBS, MD
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        14+ yrs exp. • ★ 4.9 (28 reviews)
+                      </p>
+                    </div>
                   </div>
-                  <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
-                    <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">98.4%</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Satisfaction</p>
+
+                  <div className="mt-5 grid grid-cols-3 gap-2">
+                    {["10:00 AM", "11:30 AM", "04:00 PM"].map((slot, i) => (
+                      <div
+                        key={slot}
+                        className={
+                          i === 0
+                            ? "rounded-xl border border-teal-500 bg-teal-50 py-2 text-center text-xs font-bold text-teal-700 dark:bg-teal-500/15 dark:text-teal-300"
+                            : "rounded-xl border border-slate-200 bg-slate-50 py-2 text-center text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        }
+                      >
+                        {slot}
+                      </div>
+                    ))}
                   </div>
-                  <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900">
-                    <p className="text-sm font-bold text-sky-600 dark:text-sky-400">SSL</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Encrypted</p>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+                    <div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Consultation Fee
+                      </p>
+                      <p className="text-lg font-extrabold text-slate-900 dark:text-white">
+                        ৳1,500
+                      </p>
+                    </div>
+                    <Link
+                      href="/doctors"
+                      className="btn-gradient rounded-xl px-4 py-2 text-xs font-semibold text-white"
+                    >
+                      Book Consultation
+                    </Link>
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-xs font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
-                <span>Instant booking confirmation & PDF invoice</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Bot className="h-4 w-4 text-emerald-600" />
+                  Digital prescription &amp; PDF receipt included
+                </span>
                 <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">
                   VERIFIED
                 </span>

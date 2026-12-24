@@ -15,22 +15,49 @@ export class ApiError extends Error {
   }
 }
 
-export function getStoredToken(): string | null {
+export function getTabToken(): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    return window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
   } catch {
     return null;
   }
 }
 
-export function setStoredToken(token: string | null): void {
+export function getStoredToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return (
+      window.sessionStorage.getItem(TOKEN_STORAGE_KEY) ||
+      window.localStorage.getItem(TOKEN_STORAGE_KEY)
+    );
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredToken(
+  token: string | null,
+  options: { syncDefault?: boolean; onlyClearMatching?: string | null } = {}
+): void {
   if (typeof window === "undefined") return;
+  const { syncDefault = true, onlyClearMatching } = options;
   try {
     if (token) {
-      window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      window.sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+      if (syncDefault) {
+        window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      }
     } else {
-      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+      window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      if (syncDefault) {
+        if (
+          !onlyClearMatching ||
+          window.localStorage.getItem(TOKEN_STORAGE_KEY) === onlyClearMatching
+        ) {
+          window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+        }
+      }
     }
   } catch {
     // ignore storage errors in restricted environments

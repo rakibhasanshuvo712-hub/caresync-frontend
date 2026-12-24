@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { apiRequest, getStoredToken, setStoredToken } from "@/lib/api";
+import { apiRequest, getStoredToken, getTabToken, setStoredToken } from "@/lib/api";
 import type { User, UserRole } from "@/types";
 
 interface RegisterInput {
@@ -52,10 +52,10 @@ function normalizeUser(raw: User): User {
   return { ...raw, savedDoctors };
 }
 
-function readCachedUser(): User | null {
+function readTabUser(): User | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(USER_CACHE_KEY);
+    const raw = window.sessionStorage.getItem(USER_CACHE_KEY);
     if (!raw) return null;
     return normalizeUser(JSON.parse(raw) as User);
   } catch {
@@ -63,13 +63,47 @@ function readCachedUser(): User | null {
   }
 }
 
-function writeCachedUser(user: User | null): void {
+function readCachedUser(): User | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw =
+      window.sessionStorage.getItem(USER_CACHE_KEY) ||
+      window.localStorage.getItem(USER_CACHE_KEY);
+    if (!raw) return null;
+    return normalizeUser(JSON.parse(raw) as User);
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedUser(
+  user: User | null,
+  options: { syncDefault?: boolean; onlyClearIfId?: string | null } = {}
+): void {
   if (typeof window === "undefined") return;
+  const { syncDefault = true, onlyClearIfId } = options;
   try {
     if (user) {
-      window.localStorage.setItem(USER_CACHE_KEY, JSON.stringify(user));
+      const serialized = JSON.stringify(user);
+      window.sessionStorage.setItem(USER_CACHE_KEY, serialized);
+      if (syncDefault) {
+        window.localStorage.setItem(USER_CACHE_KEY, serialized);
+      }
     } else {
-      window.localStorage.removeItem(USER_CACHE_KEY);
+      window.sessionStorage.removeItem(USER_CACHE_KEY);
+      if (syncDefault) {
+        if (onlyClearIfId) {
+          const rawDefault = window.localStorage.getItem(USER_CACHE_KEY);
+          if (rawDefault) {
+            const parsed = JSON.parse(rawDefault) as { _id?: string };
+            if (parsed?._id === onlyClearIfId) {
+              window.localStorage.removeItem(USER_CACHE_KEY);
+            }
+          }
+        } else {
+          window.localStorage.removeItem(USER_CACHE_KEY);
+        }
+      }
     }
   } catch {
     // ignore storage errors
@@ -84,21 +118,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const persistAuth = React.useCallback((nextToken: string, nextUser: User) => {
     const normalized = normalizeUser(nextUser);
-    setStoredToken(nextToken);
-    writeCachedUser(normalized);
+    // Write to sessionStorage (isolates this tab) and localStorage (seeds brand-new tabs only)
+    setStoredToken(nextToken, { syncDefault: true });
+    writeCachedUser(normalized, { syncDefault: true });
     setToken(nextToken);
     setUser(normalized);
   }, []);
 
-  const clearAuth = React.useCallback(() => {
-    setStoredToken(null);
-    writeCachedUser(null);
-    setToken(null);
-    setUser(null);
-  }, []);
+  const clearAuth = React.useCallback(
+    (options?: { onlyClearMatchingToken?: string | null; onlyClearIfUserId?: string | null }) => {
+      setStoredToken(null, {
+        syncDefault: true,
+        onlyClearMatching: options?.onlyClearMatchingToken,
+      });
+      writeCachedUser(null, {
+        syncDefault: true,
+        onlyClearIfId: options?.onlyClearIfUserId,
+      });
+      setToken(null);
+      setUser(null);
+    },
+    []
+  );
 
   const refreshUser = React.useCallback(async (): Promise<User | null> => {
-    const activeToken = getStoredToken();
+    const activeToken = getTabToken() || getStoredToken();
+    const cached = readTabUser() || readCachedUser();
+    if (activeToken && !getTabToken()) {
+      // Pin the seeded token to this tab so future logins in other tabs never hijack this tab
+      setStoredToken(activeToken, { syncDefault: false });
+    }
     try {
       const res = await apiRequest<{ user: User }>("/auth/me", {
         method: "GET",
@@ -106,7 +155,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (res?.user) {
         const normalized = normalizeUser(res.user);
         setUser(normalized);
-        writeCachedUser(normalized);
+        writeCachedUser(normalized, { syncDefault: false });
         if (activeToken) setToken(activeToken);
         return normalized;
       }
@@ -117,14 +166,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           ? Number((err as { status: number }).status)
           : 0;
       if (status === 401 || status === 403) {
-        clearAuth();
+        clearAuth({
+          onlyClearMatchingToken: activeToken,
+          onlyClearIfUserId: cached?._id || null,
+        });
         return null;
       }
       // If server is temporarily unreachable, preserve cached session so reload doesn't flicker away
-      const cached = readCachedUser();
       if (activeToken && cached) {
         setToken(activeToken);
         setUser(cached);
+        writeCachedUser(cached, { syncDefault: false });
         return cached;
       }
       return null;
@@ -133,27 +185,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     let active = true;
-    const storedToken = getStoredToken();
-    const cachedUser = readCachedUser();
+    const tabToken = getTabToken();
+    const tabUser = readTabUser();
+    const storedToken = tabToken || getStoredToken();
+    const cachedUser = tabUser || readCachedUser();
 
     if (storedToken && cachedUser) {
+      // Pin this tab's initial session into sessionStorage so logins in other tabs cannot overwrite it
+      if (!tabToken) setStoredToken(storedToken, { syncDefault: false });
+      if (!tabUser) writeCachedUser(cachedUser, { syncDefault: false });
       setToken(storedToken);
       setUser(cachedUser);
     }
 
     (async () => {
       if (!storedToken) {
-        // Attempt cookie-based session check silently
+        // Attempt cookie-based session check silently for brand-new tabs without stored tokens
         try {
           const res = await apiRequest<{ user: User }>("/auth/me", { method: "GET" });
           if (active && res?.user) {
             const normalized = normalizeUser(res.user);
             setUser(normalized);
-            writeCachedUser(normalized);
+            writeCachedUser(normalized, { syncDefault: false });
           }
         } catch {
           if (active) {
-            clearAuth();
+            clearAuth({ onlyClearMatchingToken: null });
           }
         } finally {
           if (active) setLoading(false);
@@ -169,26 +226,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       active = false;
     };
   }, [clearAuth, refreshUser]);
-
-  // Keep auth state synchronized across browser tabs when a user logs in, logs out, or switches accounts
-  React.useEffect(() => {
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key !== "caresync_token" && event.key !== USER_CACHE_KEY && event.key !== null) {
-        return;
-      }
-      const nextToken = getStoredToken();
-      const nextUser = readCachedUser();
-      if (!nextToken || !nextUser) {
-        setToken(null);
-        setUser(null);
-        return;
-      }
-      setToken(nextToken);
-      setUser(nextUser);
-    };
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, []);
 
   const login = React.useCallback(
     async (email: string, password: string): Promise<User> => {
@@ -239,20 +276,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch {
         // Always clear client session even if network call fails
       }
-      clearAuth();
+      clearAuth({
+        onlyClearMatchingToken: getTabToken(),
+        onlyClearIfUserId: user?._id || null,
+      });
       if (showToast) {
         toast.success("You have been logged out safely.");
       }
       router.push(redirectTo);
     },
-    [clearAuth, router]
+    [clearAuth, router, user?._id]
   );
 
   const updateLocalUser = React.useCallback((patch: Partial<User>) => {
     setUser((prev) => {
       if (!prev) return prev;
       const updated = normalizeUser({ ...prev, ...patch });
-      writeCachedUser(updated);
+      writeCachedUser(updated, { syncDefault: false });
       return updated;
     });
   }, []);

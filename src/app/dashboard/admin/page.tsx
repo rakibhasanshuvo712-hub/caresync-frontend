@@ -77,6 +77,11 @@ function AdminDashboardInner() {
   const [rejectTarget, setRejectTarget] = React.useState<Doctor | null>(null);
   const [rejectReason, setRejectReason] = React.useState("");
   const [updatingReject, setUpdatingReject] = React.useState(false);
+  const [roleTarget, setRoleTarget] = React.useState<{
+    user: User;
+    nextRole: UserRole;
+  } | null>(null);
+  const [updatingRole, setUpdatingRole] = React.useState(false);
 
   React.useEffect(() => {
     const t = searchParams.get("tab") as Tab | null;
@@ -220,18 +225,25 @@ function AdminDashboardInner() {
     });
   }, [doctors, docFilter]);
 
-  const updateUserRole = async (userId: string, role: UserRole) => {
+  const confirmUpdateUserRole = async () => {
+    if (!roleTarget) return;
+    setUpdatingRole(true);
     try {
-      await apiRequest(`/admin/users/${userId}/role`, {
+      await apiRequest(`/admin/users/${roleTarget.user._id}/role`, {
         method: "PATCH",
-        body: JSON.stringify({ role }),
+        body: JSON.stringify({ role: roleTarget.nextRole }),
       });
-      toast.success(`User role updated to ${role}.`);
+      toast.success(
+        `${roleTarget.user.name}'s role updated to ${roleTarget.nextRole}.`
+      );
+      setRoleTarget(null);
       loadData();
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : "Could not update user role."
       );
+    } finally {
+      setUpdatingRole(false);
     }
   };
 
@@ -776,9 +788,12 @@ function AdminDashboardInner() {
                         <select
                           value={u.role}
                           disabled={isSelf}
-                          onChange={(e) =>
-                            updateUserRole(u._id, e.target.value as UserRole)
-                          }
+                          onChange={(e) => {
+                            const nextRole = e.target.value as UserRole;
+                            if (nextRole !== u.role) {
+                              setRoleTarget({ user: u, nextRole });
+                            }
+                          }}
                           className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800"
                         >
                           <option value="user">Patient (user)</option>
@@ -883,6 +898,38 @@ function AdminDashboardInner() {
           </table>
         </div>
       )}
+      <ConfirmModal
+        open={Boolean(roleTarget)}
+        title={
+          roleTarget?.nextRole === "admin"
+            ? `Grant Admin Access to ${roleTarget.user.name}?`
+            : `Change ${roleTarget?.user.name}'s Role?`
+        }
+        description={
+          roleTarget
+            ? roleTarget.nextRole === "admin"
+              ? `This grants FULL administrator privileges to ${roleTarget.user.email} and suspends any linked public doctor listing. Only do this for trusted administrators.`
+              : roleTarget.user.role === "operator"
+                ? `Changing ${roleTarget.user.name} from Specialist (operator) to ${roleTarget.nextRole} will immediately suspend any linked public doctor listing.`
+                : `Change ${roleTarget.user.name}'s role from ${roleTarget.user.role} to ${roleTarget.nextRole}?`
+            : ""
+        }
+        confirmLabel={
+          roleTarget?.nextRole === "admin"
+            ? "Grant Admin Access"
+            : "Confirm Role Change"
+        }
+        variant={
+          roleTarget?.nextRole === "admin" ||
+          roleTarget?.user.role === "operator"
+            ? "danger"
+            : "default"
+        }
+        loading={updatingRole}
+        onConfirm={confirmUpdateUserRole}
+        onCancel={() => setRoleTarget(null)}
+      />
+
       <ConfirmModal
         open={Boolean(banTarget)}
         title={

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Loader2, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
 import type { UserRole } from "@/types";
-import { getDashboardPath } from "@/lib/utils";
+import { getDashboardPath, getRoleLabel } from "@/lib/utils";
 
 interface RouteGuardProps {
   children: React.ReactNode;
@@ -48,7 +48,8 @@ export function RouteGuard({ children, allowedRoles }: RouteGuardProps) {
           Access Restricted
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Your current account role does not have permission to view this dashboard.
+          Your current account role (<strong>{getRoleLabel(user.role)}</strong>) does
+          not have permission to view this page.
         </p>
         <div className="mt-6 flex gap-3">
           <Link

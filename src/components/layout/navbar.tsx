@@ -53,13 +53,13 @@ export function Navbar() {
     user?.role === "operator"
       ? "Schedule Queue"
       : user?.role === "admin"
-        ? "Platform Bookings"
+        ? "Doctor Requests"
         : "My Appointments";
   const queueHref =
     user?.role === "operator"
       ? "/dashboard/operator?tab=queue"
       : user?.role === "admin"
-        ? "/dashboard/admin?tab=analytics"
+        ? "/dashboard/admin?tab=doctors"
         : "/dashboard/patient";
 
   return (

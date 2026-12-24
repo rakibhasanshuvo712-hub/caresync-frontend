@@ -41,7 +41,7 @@ export interface Doctor {
   avatar?: string;
   department: string;
   specialty: string;
-  qualifications: string;
+  qualifications: string | string[];
   registrationNumber: string;
   experienceYears: number;
   clinicName: string;
@@ -55,6 +55,7 @@ export interface Doctor {
   isVerified: boolean;
   verificationStatus: VerificationStatus;
   licenseDocumentUrl?: string;
+  rejectionReason?: string;
   availableDays?: string[];
   nextAvailableSlot?: string;
   createdAt?: string;
@@ -181,11 +182,13 @@ export interface AdminOverviewAnalytics {
   monthlyRevenue: {
     month: string;
     revenue: number;
-    appointments: number;
+    appointments?: number;
+    transactions?: number;
   }[];
   topSpecialties: {
     department: string;
-    appointments: number;
+    appointments?: number;
+    bookings?: number;
     revenue: number;
   }[];
 }

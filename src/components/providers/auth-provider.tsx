@@ -37,12 +37,27 @@ const AuthContext = React.createContext<AuthContextValue | null>(null);
 
 const USER_CACHE_KEY = "caresync_user";
 
+function normalizeUser(raw: User): User {
+  const savedDoctors = Array.isArray(raw.savedDoctors)
+    ? raw.savedDoctors
+        .map((entry) => {
+          if (typeof entry === "string") return entry;
+          if (entry && typeof entry === "object" && "_id" in entry) {
+            return String((entry as { _id: unknown })._id);
+          }
+          return "";
+        })
+        .filter(Boolean)
+    : [];
+  return { ...raw, savedDoctors };
+}
+
 function readCachedUser(): User | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(USER_CACHE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as User;
+    return normalizeUser(JSON.parse(raw) as User);
   } catch {
     return null;
   }
@@ -68,10 +83,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = React.useState(true);
 
   const persistAuth = React.useCallback((nextToken: string, nextUser: User) => {
+    const normalized = normalizeUser(nextUser);
     setStoredToken(nextToken);
-    writeCachedUser(nextUser);
+    writeCachedUser(normalized);
     setToken(nextToken);
-    setUser(nextUser);
+    setUser(normalized);
   }, []);
 
   const clearAuth = React.useCallback(() => {
@@ -88,10 +104,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         method: "GET",
       });
       if (res?.user) {
-        setUser(res.user);
-        writeCachedUser(res.user);
+        const normalized = normalizeUser(res.user);
+        setUser(normalized);
+        writeCachedUser(normalized);
         if (activeToken) setToken(activeToken);
-        return res.user;
+        return normalized;
       }
       return null;
     } catch (err) {
@@ -130,8 +147,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         try {
           const res = await apiRequest<{ user: User }>("/auth/me", { method: "GET" });
           if (active && res?.user) {
-            setUser(res.user);
-            writeCachedUser(res.user);
+            const normalized = normalizeUser(res.user);
+            setUser(normalized);
+            writeCachedUser(normalized);
           }
         } catch {
           if (active) {
@@ -213,7 +231,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const updateLocalUser = React.useCallback((patch: Partial<User>) => {
     setUser((prev) => {
       if (!prev) return prev;
-      const updated = { ...prev, ...patch };
+      const updated = normalizeUser({ ...prev, ...patch });
       writeCachedUser(updated);
       return updated;
     });

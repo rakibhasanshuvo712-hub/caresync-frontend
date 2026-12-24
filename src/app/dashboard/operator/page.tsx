@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Bar,
   BarChart,
@@ -11,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import {
+  AlertCircle,
   BarChart3,
   CalendarPlus,
   CheckCircle2,
@@ -39,14 +42,35 @@ import type {
   OperatorAnalytics,
   TimeSlot,
 } from "@/types";
-import { cn, formatCurrency, formatDate, formatTime12h } from "@/lib/utils";
+import {
+  cn,
+  formatCurrency,
+  formatDate,
+  formatQualifications,
+  formatTime12h,
+  isDraftRegistrationNumber,
+  isValidSafeUrl,
+} from "@/lib/utils";
 
 type Tab = "application" | "slots" | "queue" | "analytics";
+const VALID_TABS: Tab[] = ["application", "slots", "queue", "analytics"];
+
+type ApplicationState =
+  | "error"
+  | "not_submitted"
+  | "draft"
+  | "pending"
+  | "verified"
+  | "rejected"
+  | "suspended";
 
 function OperatorDashboardInner() {
   const { user } = useAuth();
+  const searchParams = useSearchParams();
   const [tab, setTab] = React.useState<Tab>("application");
   const [doctorProfile, setDoctorProfile] = React.useState<Doctor | null>(null);
+  const [profileError, setProfileError] = React.useState<string | null>(null);
+  const [loadWarnings, setLoadWarnings] = React.useState<string[]>([]);
   const [slots, setSlots] = React.useState<TimeSlot[]>([]);
   const [appointments, setAppointments] = React.useState<Appointment[]>([]);
   const [analytics, setAnalytics] = React.useState<OperatorAnalytics | null>(null);
@@ -100,6 +124,10 @@ function OperatorDashboardInner() {
 
   const loadData = React.useCallback(async () => {
     setLoading(true);
+    setProfileError(null);
+    setLoadWarnings([]);
+    const warnings: string[] = [];
+
     try {
       const [profileRes, slotsRes, queueRes, analyticsRes] =
         await Promise.allSettled([
@@ -117,19 +145,25 @@ function OperatorDashboardInner() {
         setDoctorProfile(loadedDoc);
         if (loadedDoc) {
           setAppDepartment(loadedDoc.department || "General Medicine");
-          setAppSpecialty(loadedDoc.specialty || "");
-          setAppQualifications(
-            Array.isArray(loadedDoc.qualifications)
-              ? loadedDoc.qualifications.join(", ")
-              : String(loadedDoc.qualifications || "MBBS")
+          setAppSpecialty(
+            isDraftRegistrationNumber(loadedDoc.registrationNumber) &&
+              loadedDoc.specialty === "Medical Specialist"
+              ? ""
+              : loadedDoc.specialty || ""
           );
+          setAppQualifications(formatQualifications(loadedDoc.qualifications));
           setAppRegNo(
-            loadedDoc.registrationNumber?.startsWith("PENDING-")
+            isDraftRegistrationNumber(loadedDoc.registrationNumber)
               ? ""
               : loadedDoc.registrationNumber || ""
           );
           setAppExpYears(String(loadedDoc.experienceYears ?? 1));
-          setAppClinicName(loadedDoc.clinicName || "");
+          setAppClinicName(
+            isDraftRegistrationNumber(loadedDoc.registrationNumber) &&
+              loadedDoc.clinicName === "CareSync Partner Clinic"
+              ? ""
+              : loadedDoc.clinicName || ""
+          );
           setAppLocation(loadedDoc.location || "Dhaka");
           setAppFee(String(loadedDoc.consultationFee ?? 1000));
           setConsultationFee(String(loadedDoc.consultationFee ?? 1000));
@@ -142,16 +176,28 @@ function OperatorDashboardInner() {
             setAppModes(loadedDoc.consultationModes);
           }
         }
+      } else {
+        setDoctorProfile(null);
+        const msg =
+          profileRes.reason instanceof Error
+            ? profileRes.reason.message
+            : "Unable to load your doctor application status.";
+        setProfileError(msg);
       }
 
       if (!hasInitializedTab) {
-        const verified =
-          user?.role === "admin" ||
-          Boolean(
-            loadedDoc?.isVerified &&
-              loadedDoc?.verificationStatus === "verified"
-          );
-        setTab(verified ? "slots" : "application");
+        const requestedTab = searchParams.get("tab") as Tab | null;
+        if (requestedTab && VALID_TABS.includes(requestedTab)) {
+          setTab(requestedTab);
+        } else {
+          const verified =
+            user?.role === "admin" ||
+            Boolean(
+              loadedDoc?.isVerified &&
+                loadedDoc?.verificationStatus === "verified"
+            );
+          setTab(verified ? "slots" : "application");
+        }
         setHasInitializedTab(true);
       }
 
@@ -161,6 +207,8 @@ function OperatorDashboardInner() {
             ? slotsRes.value
             : slotsRes.value.slots || []
         );
+      } else {
+        warnings.push("Could not load published time slots.");
       }
       if (queueRes.status === "fulfilled") {
         setAppointments(
@@ -168,14 +216,26 @@ function OperatorDashboardInner() {
             ? queueRes.value
             : queueRes.value.appointments || []
         );
+      } else {
+        warnings.push("Could not load patient appointments.");
       }
       if (analyticsRes.status === "fulfilled") {
         setAnalytics(analyticsRes.value);
+      } else {
+        warnings.push("Could not load consultation analytics.");
       }
+      setLoadWarnings(warnings);
     } finally {
       setLoading(false);
     }
-  }, [hasInitializedTab, user?.role]);
+  }, [hasInitializedTab, searchParams, user?.role]);
+
+  React.useEffect(() => {
+    const requestedTab = searchParams.get("tab") as Tab | null;
+    if (requestedTab && VALID_TABS.includes(requestedTab)) {
+      setTab(requestedTab);
+    }
+  }, [searchParams]);
 
   React.useEffect(() => {
     loadData();
@@ -197,6 +257,16 @@ function OperatorDashboardInner() {
       toast.error(
         "Specialty, BMDC/Medical Registration Number, and Clinic Name are required."
       );
+      return;
+    }
+    if (isDraftRegistrationNumber(appRegNo)) {
+      toast.error(
+        "Please enter your actual BMDC / medical registration number."
+      );
+      return;
+    }
+    if (appLicenseUrl.trim() && !isValidSafeUrl(appLicenseUrl.trim())) {
+      toast.error("License document URL must start with https:// or http://.");
       return;
     }
 
@@ -323,22 +393,31 @@ function OperatorDashboardInner() {
     if (!rxAppt) return;
     setSavingRx(true);
     try {
-      const prescription = medicine.trim()
-        ? [
-            {
-              medicine: medicine.trim(),
-              dosage: dosage.trim() || "As directed",
-              frequency: frequency.trim() || "Once daily",
-              duration: duration.trim() || "7 days",
-            },
-          ]
-        : [];
+      const payload: {
+        consultationNotes: string;
+        prescription?: {
+          medicine: string;
+          dosage: string;
+          frequency: string;
+          duration: string;
+        }[];
+      } = {
+        consultationNotes: notes.trim(),
+      };
+      if (medicine.trim()) {
+        payload.prescription = [
+          ...(rxAppt.prescription || []),
+          {
+            medicine: medicine.trim(),
+            dosage: dosage.trim() || "As directed",
+            frequency: frequency.trim() || "Once daily",
+            duration: duration.trim() || "7 days",
+          },
+        ];
+      }
       await apiRequest(`/appointments/${rxAppt._id}/notes`, {
         method: "PATCH",
-        body: JSON.stringify({
-          consultationNotes: notes.trim(),
-          prescription,
-        }),
+        body: JSON.stringify(payload),
       });
       toast.success("Digital prescription & consultation notes saved.");
       setRxAppt(null);
@@ -357,7 +436,29 @@ function OperatorDashboardInner() {
     }
   };
 
-  const status = doctorProfile?.verificationStatus || "pending";
+  const applicationState: ApplicationState = profileError
+    ? "error"
+    : !doctorProfile
+      ? "not_submitted"
+      : doctorProfile.isVerified &&
+          doctorProfile.verificationStatus === "verified"
+        ? "verified"
+        : doctorProfile.verificationStatus === "rejected"
+          ? "rejected"
+          : doctorProfile.verificationStatus === "suspended"
+            ? "suspended"
+            : isDraftRegistrationNumber(doctorProfile.registrationNumber)
+              ? "draft"
+              : "pending";
+
+  const statusBadgeLabel =
+    applicationState === "not_submitted"
+      ? "Not Submitted"
+      : applicationState === "draft"
+        ? "Incomplete Draft"
+        : applicationState === "error"
+          ? "Unavailable"
+          : applicationState;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -370,7 +471,9 @@ function OperatorDashboardInner() {
             <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
               {user?.name}
             </h1>
-            {doctorProfile && <StatusBadge status={status} />}
+            {!loading && applicationState !== "error" && (
+              <StatusBadge status={statusBadgeLabel} />
+            )}
           </div>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Submit your doctor verification request, publish your time schedule
@@ -389,9 +492,32 @@ function OperatorDashboardInner() {
       </div>
 
       {/* Live Verification Status Banner */}
+      {!loading && loadWarnings.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-3 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+          {loadWarnings.join(" ")}
+        </div>
+      )}
+
       {!loading && user?.role !== "admin" && (
         <div className="mt-6">
-          {isVerifiedDoctor ? (
+          {applicationState === "error" ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 px-5 py-3.5 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
+              <div className="flex items-center gap-2.5">
+                <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
+                <span>
+                  <strong>Could not load application status.</strong>{" "}
+                  {profileError}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={loadData}
+                className="rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+              >
+                Retry
+              </button>
+            </div>
+          ) : applicationState === "verified" ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-5 py-3.5 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -402,32 +528,63 @@ function OperatorDashboardInner() {
                 </span>
               </div>
             </div>
-          ) : status === "rejected" ? (
+          ) : applicationState === "rejected" ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 px-5 py-3.5 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
               <div className="flex items-center gap-2.5">
                 <XCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
                 <span>
-                  <strong>Application Denied.</strong> Please review and update
-                  your credentials below, then re-submit for admin review.
+                  <strong>Application Denied.</strong>{" "}
+                  {doctorProfile?.rejectionReason
+                    ? `Reason: ${doctorProfile.rejectionReason} `
+                    : ""}
+                  Please review and update your credentials below, then
+                  re-submit for admin review.
                 </span>
               </div>
             </div>
-          ) : status === "suspended" ? (
+          ) : applicationState === "suspended" ? (
             <div className="flex items-center gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/90 px-5 py-3.5 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
               <Lock className="h-5 w-5 shrink-0" />
               <span>
-                <strong>Profile Suspended.</strong> Please contact CareSync
+                <strong>Profile Suspended.</strong> Your specialist listing is
+                hidden and slot creation is locked. Please contact CareSync
                 support for assistance.
               </span>
+            </div>
+          ) : applicationState === "not_submitted" ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/90 px-5 py-3.5 text-sm text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200">
+              <div className="flex items-center gap-2.5">
+                <FileCheck2 className="h-5 w-5 shrink-0 text-sky-600 dark:text-sky-400" />
+                <span>
+                  <strong>Application Not Submitted Yet.</strong> Complete and
+                  submit the Doctor Request Form below to send your credentials
+                  to the admin for approval.
+                </span>
+              </div>
+            </div>
+          ) : applicationState === "draft" ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/90 px-5 py-3.5 text-sm text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200">
+              <div className="flex items-center gap-2.5">
+                <FileCheck2 className="h-5 w-5 shrink-0 text-sky-600 dark:text-sky-400" />
+                <span>
+                  <strong>Incomplete Application Draft.</strong> You have not
+                  submitted a valid BMDC / medical registration number yet. Fill
+                  out the form below and click Submit to notify the admin.
+                </span>
+              </div>
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-3.5 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
               <div className="flex items-center gap-2.5">
                 <Clock className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
                 <span>
-                  <strong>Pending Admin Approval.</strong> Complete and submit
-                  your doctor request form below. Once the admin approves your
-                  application, your Time Schedule form will unlock automatically.
+                  <strong>Request Pending Admin Review.</strong> Your
+                  application (Reg:{" "}
+                  <span className="font-mono font-semibold">
+                    {doctorProfile?.registrationNumber}
+                  </span>
+                  ) has been submitted. Once the admin approves it, your Time
+                  Schedule form will unlock automatically.
                 </span>
               </div>
             </div>
@@ -679,17 +836,24 @@ function OperatorDashboardInner() {
 
           <button
             type="submit"
-            disabled={savingApp}
+            disabled={
+              savingApp ||
+              (applicationState === "suspended" && user?.role !== "admin")
+            }
             className="btn-gradient inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold text-white disabled:opacity-60"
           >
             <FileCheck2 className="h-4 w-4" />
             {savingApp
               ? "Submitting..."
-              : isVerifiedDoctor
-                ? "Save Profile Changes"
-                : status === "rejected"
-                  ? "Re-submit Application for Review"
-                  : "Submit Doctor Application"}
+              : applicationState === "suspended" && user?.role !== "admin"
+                ? "Profile Suspended"
+                : isVerifiedDoctor
+                  ? "Save Profile Changes"
+                  : applicationState === "rejected"
+                    ? "Re-submit Application for Review"
+                    : applicationState === "pending"
+                      ? "Update Pending Application"
+                      : "Submit Doctor Application"}
           </button>
         </form>
       )}
@@ -1021,6 +1185,21 @@ function OperatorDashboardInner() {
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               Digital Prescription — {rxAppt.patientName}
             </h3>
+            {rxAppt.prescription && rxAppt.prescription.length > 0 && (
+              <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                <p className="font-semibold text-slate-800 dark:text-white">
+                  Existing Prescription Items ({rxAppt.prescription.length}):
+                </p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                  {rxAppt.prescription.map((item, idx) => (
+                    <li key={`${item.medicine}-${idx}`}>
+                      {item.medicine} — {item.dosage}, {item.frequency} (
+                      {item.duration})
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="grid gap-3 sm:grid-cols-2">
               <input
                 type="text"
@@ -1084,7 +1263,16 @@ function OperatorDashboardInner() {
 export default function OperatorDashboardPage() {
   return (
     <RouteGuard allowedRoles={["operator", "admin"]}>
-      <OperatorDashboardInner />
+      <Suspense
+        fallback={
+          <div className="flex min-h-[60vh] items-center justify-center text-sm text-slate-500">
+            <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-600" />
+            Loading doctor workspace...
+          </div>
+        }
+      >
+        <OperatorDashboardInner />
+      </Suspense>
     </RouteGuard>
   );
 }

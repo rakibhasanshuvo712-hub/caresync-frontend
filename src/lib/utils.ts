@@ -126,6 +126,20 @@ export function validatePassword(password: string): string | null {
   return null;
 }
 
+export function formatQualifications(qualifications?: string | string[]): string {
+  if (!qualifications) return "MBBS";
+  if (Array.isArray(qualifications)) {
+    const cleaned = qualifications.map((q) => q.trim()).filter(Boolean);
+    return cleaned.length > 0 ? cleaned.join(", ") : "MBBS";
+  }
+  return qualifications.trim() || "MBBS";
+}
+
+export function isDraftRegistrationNumber(registrationNumber?: string): boolean {
+  if (!registrationNumber) return true;
+  return registrationNumber.trim().toUpperCase().startsWith("PENDING-");
+}
+
 export function getInitials(name?: string): string {
   if (!name) return "CS";
   return name

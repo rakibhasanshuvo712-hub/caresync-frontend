@@ -11,7 +11,13 @@ import {
   Video,
 } from "lucide-react";
 import type { Doctor } from "@/types";
-import { cn, formatCurrency, getInitials, resolveDoctorAvatar } from "@/lib/utils";
+import {
+  cn,
+  formatCurrency,
+  formatQualifications,
+  getInitials,
+  resolveDoctorAvatar,
+} from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 import { toast } from "sonner";
 
@@ -106,7 +112,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
           </div>
 
           <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
-            {doctor.qualifications} • {doctor.experienceYears}+ yrs exp.
+            {formatQualifications(doctor.qualifications)} • {doctor.experienceYears}+ yrs exp.
           </p>
         </div>
       </div>

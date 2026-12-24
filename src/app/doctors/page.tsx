@@ -80,6 +80,16 @@ function DoctorsCatalogInner() {
   }, [search, department, location, minFee, maxFee, sort, page]);
 
   React.useEffect(() => {
+    setSearch(searchParams.get("search") || "");
+    setDepartment(searchParams.get("department") || "");
+    setLocation(searchParams.get("location") || "");
+    setMinFee(searchParams.get("minFee") || "");
+    setMaxFee(searchParams.get("maxFee") || "");
+    setSort(searchParams.get("sort") || "rating_desc");
+    setPage(Number(searchParams.get("page") || 1));
+  }, [searchParams]);
+
+  React.useEffect(() => {
     fetchDoctors();
   }, [fetchDoctors]);
 
@@ -199,7 +209,7 @@ function DoctorsCatalogInner() {
               min={0}
               value={minFee}
               onChange={(e) => setMinFee(e.target.value)}
-              placeholder="Min $"
+              placeholder="Min ৳"
               className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             <input
@@ -207,7 +217,7 @@ function DoctorsCatalogInner() {
               min={0}
               value={maxFee}
               onChange={(e) => setMaxFee(e.target.value)}
-              placeholder="Max $"
+              placeholder="Max ৳"
               className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>

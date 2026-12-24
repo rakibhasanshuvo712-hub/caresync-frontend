@@ -24,8 +24,8 @@ import {
   cn,
   formatCurrency,
   formatDate,
+  formatQualifications,
   formatTime12h,
-  getInitials,
   resolveDoctorAvatar,
 } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -53,7 +53,7 @@ export default function DoctorDetailPage() {
     try {
       const [docRes, slotsRes] = await Promise.all([
         apiRequest<{ doctor: Doctor } | Doctor>(`/doctors/${doctorId}`, {
-          auth: false,
+          auth: true,
         }),
         apiRequest<{ slots: TimeSlot[] } | TimeSlot[]>(
           `/slots?doctorId=${encodeURIComponent(doctorId)}`,
@@ -84,6 +84,10 @@ export default function DoctorDetailPage() {
 
   const selectedSlot = slots.find((s) => s._id === selectedSlotId) || null;
   const isSaved = Boolean(doctor && user?.savedDoctors?.includes(doctor._id));
+  const isDoctorVerified = Boolean(
+    doctor?.isVerified && doctor?.verificationStatus === "verified"
+  );
+  const isOwnListing = Boolean(user && doctor?.userId && user._id === doctor.userId);
 
   const handleBookAndPay = async () => {
     if (!user) {
@@ -91,7 +95,16 @@ export default function DoctorDetailPage() {
       router.push("/login");
       return;
     }
-    if (!selectedSlot || !doctor) {
+    if (!doctor) return;
+    if (!isDoctorVerified) {
+      toast.error("This specialist is not currently verified or accepting bookings.");
+      return;
+    }
+    if (isOwnListing) {
+      toast.error("You cannot book an appointment with yourself.");
+      return;
+    }
+    if (!selectedSlot) {
       toast.error("Please choose an available consultation time slot.");
       return;
     }
@@ -213,7 +226,8 @@ export default function DoctorDetailPage() {
                       {doctor.specialty} • {doctor.department}
                     </p>
                     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      {doctor.qualifications} • Reg: {doctor.registrationNumber}
+                      {formatQualifications(doctor.qualifications)} • Reg:{" "}
+                      {doctor.registrationNumber}
                     </p>
                   </div>
 
@@ -370,9 +384,24 @@ export default function DoctorDetailPage() {
               </div>
             </div>
 
+            {!isDoctorVerified && (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                Preview mode: This specialist profile is currently{" "}
+                <strong>{doctor.verificationStatus}</strong> and is not open for patient
+                bookings.
+              </div>
+            )}
+
+            {isOwnListing && (
+              <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-3.5 text-xs font-medium text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200">
+                This is your own specialist listing. Manage your slots and patient queue
+                from the Specialist Portal.
+              </div>
+            )}
+
             <button
               type="button"
-              disabled={!selectedSlot || booking}
+              disabled={!selectedSlot || booking || !isDoctorVerified || isOwnListing}
               onClick={handleBookAndPay}
               className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-600 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
             >

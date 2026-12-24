@@ -18,6 +18,7 @@ import {
   YAxis,
 } from "recharts";
 import {
+  AlertCircle,
   BarChart3,
   Bookmark,
   CalendarClock,
@@ -49,11 +50,16 @@ function PatientDashboardInner() {
   const [transactions, setTransactions] = React.useState<PaymentTransaction[]>([]);
   const [savedDoctors, setSavedDoctors] = React.useState<Doctor[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const [loadErrors, setLoadErrors] = React.useState<string[]>([]);
   const [cancelTarget, setCancelTarget] = React.useState<Appointment | null>(null);
   const [cancelling, setCancelling] = React.useState(false);
 
+  const savedDoctorIdsKey = (user?.savedDoctors || []).join(",");
+
   const loadData = React.useCallback(async () => {
     setLoading(true);
+    setLoadErrors([]);
+    const errors: string[] = [];
     try {
       const [apptRes, txRes] = await Promise.allSettled([
         apiRequest<{ appointments: Appointment[] } | Appointment[]>(
@@ -69,15 +75,19 @@ function PatientDashboardInner() {
           ? apptRes.value
           : apptRes.value.appointments || [];
         setAppointments(list);
+      } else {
+        errors.push("Could not load appointments.");
       }
       if (txRes.status === "fulfilled") {
         const list = Array.isArray(txRes.value)
           ? txRes.value
           : txRes.value.transactions || [];
         setTransactions(list);
+      } else {
+        errors.push("Could not load payment history.");
       }
 
-      if (user?.savedDoctors && user.savedDoctors.length > 0) {
+      if (savedDoctorIdsKey) {
         try {
           const docRes = await apiRequest<{ doctors: Doctor[] } | Doctor[]>(
             "/users/saved-doctors"
@@ -87,14 +97,16 @@ function PatientDashboardInner() {
           );
         } catch {
           setSavedDoctors([]);
+          errors.push("Could not load saved specialists.");
         }
       } else {
         setSavedDoctors([]);
       }
+      setLoadErrors(errors);
     } finally {
       setLoading(false);
     }
-  }, [user?.savedDoctors]);
+  }, [savedDoctorIdsKey]);
 
   React.useEffect(() => {
     loadData();
@@ -257,6 +269,22 @@ function PatientDashboardInner() {
           );
         })}
       </div>
+
+      {!loading && loadErrors.length > 0 && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{loadErrors.join(" ")}</span>
+          </div>
+          <button
+            type="button"
+            onClick={loadData}
+            className="rounded-xl bg-rose-600 px-3 py-1 text-xs font-semibold text-white hover:bg-rose-700"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {loading && (
         <div className="flex items-center justify-center py-16 text-sm text-slate-500">

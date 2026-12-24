@@ -14,7 +14,7 @@ interface RouteGuardProps {
 }
 
 export function RouteGuard({ children, allowedRoles }: RouteGuardProps) {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const router = useRouter();
 
   React.useEffect(() => {
@@ -48,16 +48,26 @@ export function RouteGuard({ children, allowedRoles }: RouteGuardProps) {
           Access Restricted
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Your current account role (<strong>{getRoleLabel(user.role)}</strong>) does
+          You are currently signed in as{" "}
+          <strong>{user.name}</strong> ({getRoleLabel(user.role)}), which does
           not have permission to view this page.
         </p>
-        <div className="mt-6 flex gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href={getDashboardPath(user.role)}
             className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
           >
             Go to My Dashboard
           </Link>
+          <button
+            type="button"
+            onClick={() => {
+              void logout(false, "/login");
+            }}
+            className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            Switch Account
+          </button>
           <Link
             href="/"
             className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"

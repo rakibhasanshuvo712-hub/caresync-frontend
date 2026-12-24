@@ -1262,7 +1262,7 @@ function OperatorDashboardInner() {
 
 export default function OperatorDashboardPage() {
   return (
-    <RouteGuard allowedRoles={["operator", "admin"]}>
+    <RouteGuard allowedRoles={["operator"]}>
       <Suspense
         fallback={
           <div className="flex min-h-[60vh] items-center justify-center text-sm text-slate-500">

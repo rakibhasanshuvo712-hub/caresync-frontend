@@ -27,7 +27,7 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<User>;
   register: (input: RegisterInput) => Promise<User>;
   loginWithGoogle: (idToken: string, role?: Extract<UserRole, "user" | "operator">) => Promise<User>;
-  logout: (showToast?: boolean) => Promise<void>;
+  logout: (showToast?: boolean, redirectTo?: string) => Promise<void>;
   refreshUser: () => Promise<User | null>;
   updateLocalUser: (patch: Partial<User>) => void;
   toggleSavedDoctor: (doctorId: string) => Promise<boolean>;
@@ -170,6 +170,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [clearAuth, refreshUser]);
 
+  // Keep auth state synchronized across browser tabs when a user logs in, logs out, or switches accounts
+  React.useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== "caresync_token" && event.key !== USER_CACHE_KEY && event.key !== null) {
+        return;
+      }
+      const nextToken = getStoredToken();
+      const nextUser = readCachedUser();
+      if (!nextToken || !nextUser) {
+        setToken(null);
+        setUser(null);
+        return;
+      }
+      setToken(nextToken);
+      setUser(nextUser);
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, []);
+
   const login = React.useCallback(
     async (email: string, password: string): Promise<User> => {
       const res = await apiRequest<AuthResponse>("/auth/login", {
@@ -213,7 +233,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const logout = React.useCallback(
-    async (showToast = true) => {
+    async (showToast = true, redirectTo = "/") => {
       try {
         await apiRequest("/auth/logout", { method: "POST" });
       } catch {
@@ -223,7 +243,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (showToast) {
         toast.success("You have been logged out safely.");
       }
-      router.push("/");
+      router.push(redirectTo);
     },
     [clearAuth, router]
   );

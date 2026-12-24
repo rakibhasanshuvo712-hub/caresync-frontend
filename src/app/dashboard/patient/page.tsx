@@ -592,7 +592,7 @@ function PatientDashboardInner() {
 
 export default function PatientDashboardPage() {
   return (
-    <RouteGuard allowedRoles={["user", "admin"]}>
+    <RouteGuard allowedRoles={["user"]}>
       <PatientDashboardInner />
     </RouteGuard>
   );
